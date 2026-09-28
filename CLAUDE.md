@@ -4,7 +4,26 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 ## Status
 
-- Tahap 1 (Setup) selesai. Rute `/` sementara menampilkan `resources/views/setup.blade.php` (cek token); diganti Home di tahap 6, lalu `setup.blade.php` dihapus.
+- Tahap 1 (Setup) selesai.
+- Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur`, `/pencapaian` masih placeholder di `resources/views/pages/*` (diisi di tahap 5–8).
+
+## Layout publik
+
+- `resources/views/layouts/app.blade.php`, dipakai dengan `@extends('layouts.app')` lalu `@section('title')`, `@section('description')`, `@section('content')`. `@section('plain_background', '')` mematikan latar grid.
+- Urutan: `<x-navbar>` → `<main>` (latar `bg-lab-grid`, `pb-20` di desktop) → `<x-contact-section>` (`#kontak`) → `<x-footer>`.
+- Komponen: `navbar` (menu aktif via `request()->routeIs()`, hamburger < `xl`), `section-badge`, `contact-section`, `footer`.
+- Breakpoint desktop penuh = `xl` (1280). Di bawahnya layout mobile/tablet. Container: `mx-auto w-full max-w-[1200px] px-4 sm:px-6 xl:px-0`.
+- Spacing antar section di desktop: 160px (contoh: `main` pb 80 + contact pt 80).
+- Gambar statis di `resources/images`, dipanggil `Vite::asset('resources/images/...')` (sudah di-glob di `app.js`).
+- Warna error form: `red-700`/`red-50` bawaan Tailwind (design system belum punya warna error).
+- Gradasi footer `#3E94AF → #1D5069` diambil dari render Figma (bukan token).
+
+## Form kontak
+
+- `POST /kontak` (`kontak.store`) → `ContactController@store`, validasi `ContactRequest`, kirim `App\Mail\ContactMessage` (markdown `mail/contact-message`) ke `config('lab.contact.mail_to')` dengan Reply-To pengirim.
+- Rate limiter `contact` (3/menit per IP) di `AppServiceProvider`; saat kena batas kembali ke `#kontak` dengan error `contact`, bukan halaman 429.
+- Semua redirect kembali ke `url()->previous().'#kontak'`. Lokal: `MAIL_MAILER=log` (cek `storage/logs/laravel.log`).
+- Tes: `tests/Feature/ContactFormTest.php`, `PublicLayoutTest.php`. `Tests\TestCase` memanggil `withoutVite()`.
 
 ## Stack
 
@@ -48,13 +67,14 @@ File: https://www.figma.com/design/U4eKh6McuzpvacxiHykHlg/Project-Lab-IR. Hanya 
 
 ## Rute
 
-| Halaman | Rute | Akses |
+| Halaman | Rute (nama) | Akses |
 | --- | --- | --- |
-| Home | `/` | Publik |
-| Belajar | `/belajar` (tab via hash: `#web-scraping`, `#web-crawling`, `#api`) | Publik |
-| Struktur | `/struktur` | Publik |
-| Pencapaian | `/pencapaian?sort=work` (default) / `?sort=creator` | Publik |
-| Detail Work | `/pencapaian/{slug}` | Publik |
+| Home | `/` (`home`; anchor `#visi-misi`, `#program`, `#mata-kuliah`, `#tools`) | Publik |
+| Belajar | `/belajar` (`belajar`; tab via hash: `#web-scraping`, `#web-crawling`, `#api`) | Publik |
+| Struktur | `/struktur` (`struktur`) | Publik |
+| Pencapaian | `/pencapaian?sort=work` (default) / `?sort=creator` (`pencapaian.index`) | Publik |
+| Detail Work | `/pencapaian/{slug}` (`pencapaian.show`) | Publik |
+| Kirim kontak | `POST /kontak` (`kontak.store`) | Publik, throttle 3/menit |
 | Login admin | `/admin/login` (tidak ditautkan dari mana pun) | Publik |
 | Dashboard Creator | `/admin/creators` (tujuan setelah login) | `auth` |
 | Dashboard Work | `/admin/works` | `auth` |
@@ -76,7 +96,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 - `resources/views/pages/` — home, belajar, struktur, pencapaian (index, show).
 - `resources/views/admin/` — login, creators, works.
 - `app/Http/Controllers/Admin/` — controller admin; controller publik di `app/Http/Controllers/`.
-- `config/lab.php` — konten statis dan nilai dari `.env`.
+- `config/lab.php` — konten statis dan nilai dari `.env` (sudah ada: `name`, `external_login_url`, `contact.*`, `social.*`).
 
 ## Variabel .env khusus
 

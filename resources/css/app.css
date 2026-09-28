@@ -95,3 +95,11 @@
         display: none !important;
     }
 }
+
+/* Latar pola grid tipis area konten (Figma: Rectangle 136 di frame Pencapaian). */
+@utility bg-lab-grid {
+    background-color: var(--color-neutral-normal);
+    background-image: url('../images/grid-bg.webp');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
