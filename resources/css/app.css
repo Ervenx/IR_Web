@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+/*
+ * Token dari halaman "Design System" Figma (node 42-5), lihat docs/PRD.md.
+ * Pola state: normal -> normal-hover (hover) -> normal-active (ditekan); latar lembut pakai light.
+ * Palet "White" di Figma diberi nama neutral agar tidak bentrok dengan kelas white bawaan.
+ */
+@theme {
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Ukuran desktop dari text style Figma; line height 120%, letter spacing 0. */
+    --text-headline: 61px;
+    --text-headline--line-height: 1.2;
+    --text-judul: 49px;
+    --text-judul--line-height: 1.2;
+    --text-judul-card: 39px;
+    --text-judul-card--line-height: 1.2;
+    --text-button: 25px;
+    --text-button--line-height: 1.2;
+    --text-nav: 20px;
+    --text-nav--line-height: 1.2;
+    --text-body: 31px;
+    --text-body--line-height: 1.2;
+    --text-caption: 16px;
+    --text-caption--line-height: 1.2;
+
+    --color-primary-light: #E8F3F6;
+    --color-primary-light-hover: #DDEDF1;
+    --color-primary-light-active: #B8D9E2;
+    --color-primary-normal: #1A86A0;
+    --color-primary-normal-hover: #177990;
+    --color-primary-normal-active: #156B80;
+    --color-primary-dark: #146578;
+    --color-primary-dark-hover: #105060;
+    --color-primary-dark-active: #0C3C48;
+    --color-primary-darker: #092F38;
+
+    --color-secondary-light: #E7EBEE;
+    --color-secondary-light-hover: #DBE1E5;
+    --color-secondary-light-active: #B6C2C9;
+    --color-secondary-normal: #123A52;
+    --color-secondary-normal-hover: #10344A;
+    --color-secondary-normal-active: #0E2E42;
+    --color-secondary-dark: #0E2C3E;
+    --color-secondary-dark-hover: #0B2331;
+    --color-secondary-dark-active: #081A25;
+    --color-secondary-darker: #06141D;
+
+    --color-accent-light: #EDF8FB;
+    --color-accent-light-hover: #E5F4F9;
+    --color-accent-light-active: #C8E9F2;
+    --color-accent-normal: #4FB8D4;
+    --color-accent-normal-hover: #47A6BF;
+    --color-accent-normal-active: #3F93AA;
+    --color-accent-dark: #3B8A9F;
+    --color-accent-dark-hover: #2F6E7F;
+    --color-accent-dark-active: #24535F;
+    --color-accent-darker: #1C404A;
+
+    --color-tersier-light: #FEF9EA;
+    --color-tersier-light-hover: #FDF6E0;
+    --color-tersier-light-active: #FCEDBF;
+    --color-tersier-normal: #F4C430;
+    --color-tersier-normal-hover: #DCB02B;
+    --color-tersier-normal-active: #C39D26;
+    --color-tersier-dark: #B79324;
+    --color-tersier-dark-hover: #92761D;
+    --color-tersier-dark-active: #6E5816;
+    --color-tersier-darker: #554511;
+
+    --color-neutral-light: #FFFFFF;
+    --color-neutral-light-hover: #FFFFFF;
+    --color-neutral-light-active: #FFFFFF;
+    --color-neutral-normal: #FFFFFF;
+    --color-neutral-normal-hover: #E6E6E6;
+    --color-neutral-normal-active: #CCCCCC;
+    --color-neutral-dark: #BFBFBF;
+    --color-neutral-dark-hover: #999999;
+    --color-neutral-dark-active: #737373;
+    --color-neutral-darker: #595959;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
