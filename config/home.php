@@ -44,7 +44,8 @@ return [
         'badge' => 'Program Laboratorium',
         'title' => 'Program Kami',
         'description' => 'Terdapat 5 Program Unggulan yang kami laksanakan rutin setiap tahun ajaran baru',
-        // Deskripsi dari tabel "Deskripsi program" di PRD. Beberapa foto per program didukung (indikator titik).
+        // Deskripsi dari tabel "Deskripsi program" di PRD. Foto dari frame bernama program di samping
+        // frame Home (Figma 607:61-607:65). Beberapa foto per program didukung (indikator titik).
         'items' => [
             [
                 'name' => 'Praktikum',
@@ -54,26 +55,22 @@ return [
             [
                 'name' => 'Maintenance',
                 'description' => 'Pemeliharaan rutin infrastruktur laboratorium — perangkat komputer, jaringan, dan sistem IR Lab Portal — agar seluruh kegiatan praktikum berjalan lancar tanpa kendala. Dilakukan setiap awal semester.',
-                // TODO: foto Maintenance belum ada di desain; sementara memakai foto Praktikum.
-                'photos' => ['images/home/programs/praktikum.webp'],
+                'photos' => ['images/home/programs/maintenance.webp'],
             ],
             [
                 'name' => 'Workshop',
                 'description' => 'Sesi pelatihan tambahan di luar jadwal praktikum reguler, dirancang untuk memperdalam skill teknis tertentu yang sedang ramai di industri.',
-                // TODO: foto Workshop belum ada di desain; sementara memakai foto Praktikum.
-                'photos' => ['images/home/programs/praktikum.webp'],
+                'photos' => ['images/home/programs/workshop.webp'],
             ],
             [
                 'name' => 'Open Recruitment',
                 'description' => 'Proses rekrutmen terbuka calon asisten laboratorium baru setiap periode — mulai dari seleksi berkas, wawancara, hingga onboarding sebagai bagian dari tim IR Lab.',
-                // TODO: foto Open Recruitment belum ada di desain; sementara memakai foto Praktikum.
-                'photos' => ['images/home/programs/praktikum.webp'],
+                'photos' => ['images/home/programs/open-recruitment.webp'],
             ],
             [
                 'name' => 'Quick Tutor',
                 'description' => 'Program praktikum kilat yang diadakan sebelum UTS maupun UAS praktikum, guna mengingat dan melatih kembali materi praktikum yang sudah diajarkan.',
-                // TODO: foto Quick Tutor belum ada di desain; sementara memakai foto Praktikum.
-                'photos' => ['images/home/programs/praktikum.webp'],
+                'photos' => ['images/home/programs/quick-tutor.webp'],
             ],
         ],
     ],

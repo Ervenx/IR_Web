@@ -113,6 +113,18 @@ class HomeTest extends TestCase
         }
     }
 
+    public function test_each_program_has_its_own_photo(): void
+    {
+        $photos = collect(config('home.program.items'))->pluck('photos')->flatten();
+
+        $this->assertCount(5, $photos->unique());
+
+        $response = $this->get('/');
+        foreach ($photos as $photo) {
+            $response->assertSee(asset($photo), false);
+        }
+    }
+
     public function test_temporary_setup_page_is_gone(): void
     {
         $this->assertFileDoesNotExist(resource_path('views/setup.blade.php'));
