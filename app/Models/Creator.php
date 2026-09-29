@@ -35,11 +35,11 @@ class Creator extends Model
     }
 
     /**
-     * Angkatan terbaru dulu, lalu nama A-Z.
+     * Angkatan terbaru dulu; angkatan sama mengikuti urutan ditambahkan (sesuai desain).
      */
     public function scopeNewestFirst(Builder $query): void
     {
-        $query->orderByDesc('batch_year')->orderBy('name');
+        $query->orderByDesc('batch_year')->orderBy('id');
     }
 
     /**

@@ -62,6 +62,12 @@ class SeederTest extends TestCase
 
         $dw = Work::where('slug', 'modulisasi-data-warehouse')->first();
         $this->assertSame(['Muh Bintang Putra Erfin'], $dw->creators->pluck('name')->all());
+        $this->assertStringContainsString("\n\nTentunya Modul ini", $dw->description);
+
+        $this->assertEqualsCanonicalizing(
+            ['Michael Christia Putra', 'Alfian Riswandi', 'Melysa Ramadiyanti'],
+            Work::where('slug', 'lkti-plan-protection')->first()->creators->pluck('name')->all(),
+        );
 
         Work::with('creators')->get()->each(fn (Work $work) => $this->assertNotEmpty($work->creators, "{$work->title} tanpa creator"));
 
@@ -71,6 +77,12 @@ class SeederTest extends TestCase
         $this->assertSame(
             ['Modulisasi Data Warehouse', 'Modulisasi Blockchain', 'LKTI Plan Protection', 'Student Research Challenge'],
             Work::newestFirst()->pluck('title')->all(),
+        );
+
+        // Urutan kartu di frame Pencapaian Creator (202-60).
+        $this->assertSame(
+            ['Muh Bintang Putra Erfin', 'Michael Christia Putra', 'Alfian Riswandi', 'Melysa Ramadiyanti', 'Fitto Marcelindo'],
+            Creator::newestFirst()->pluck('name')->all(),
         );
     }
 }

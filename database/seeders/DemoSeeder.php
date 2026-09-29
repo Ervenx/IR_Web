@@ -22,7 +22,7 @@ class DemoSeeder extends Seeder
         ['name' => 'Michael Christia Putra', 'batch_year' => 2023, 'is_active' => true],
         ['name' => 'Alfian Riswandi', 'batch_year' => 2022, 'is_active' => false],
         ['name' => 'Fitto Marcelindo', 'batch_year' => 2021, 'is_active' => false],
-        ['name' => 'Melysa Ramayana', 'batch_year' => 2022, 'is_active' => false],
+        ['name' => 'Melysa Ramadiyanti', 'batch_year' => 2022, 'is_active' => false],
     ];
 
     /**
@@ -34,15 +34,15 @@ class DemoSeeder extends Seeder
             'title' => 'Modulisasi Data Warehouse',
             'year' => 2026,
             'category' => 'Publikasi',
-            // TODO: ganti dengan deskripsi lengkap dari frame "Isi Pencapaian Page" (node 129-162).
-            'description' => 'Tim Asisten Lab IR, Membuat Modul Data Warehouse',
+            // Frame "Isi Pencapaian Page" (node 129-162).
+            'description' => "Tim Asisten Lab IR, Yakni Muh Bintang Putra Erfin pada masa semester genap tahun ajaran 2025/2026 membuat sebuah modul untuk mata kuliah data warehouse guna mengarsipkan dan memberlakukan panduan utama baik itu praktikum maupun teori dalam mata kuliah data warehouse.\n\nTentunya Modul ini dibimbing dan diarahkan langsung oleh Ibu Dine selaku Kepala Laboratorium IR dan Pengampu Mata Kuliah Data Warehouse agar menghasilkan output yang sesuai dengan Panduan Mata kuliah Tersebut",
             'creators' => ['Muh Bintang Putra Erfin'],
         ],
         [
             'title' => 'Modulisasi Blockchain',
             'year' => 2026,
             'category' => 'Publikasi',
-            // TODO: ganti dengan deskripsi lengkap dari frame "Isi Pencapaian Page" (node 129-315).
+            // Tidak ada frame detail di desain; memakai teks kartu Pencapaian.
             'description' => 'Tim Asisten Lab IR, Membuat Modul Blockchain',
             'creators' => ['Michael Christia Putra'],
         ],
@@ -50,15 +50,17 @@ class DemoSeeder extends Seeder
             'title' => 'LKTI Plan Protection',
             'year' => 2025,
             'category' => 'Perlombaan',
-            'description' => 'Tim Asisten Lab IR, Mengikuti Lomba di Universitas Brawijaya',
-            'creators' => ['Alfian Riswandi'],
+            // Frame "Isi Pencapaian Page" (node 129-315).
+            'description' => "Tim Asisten Lab IR, Yakni Michael Christia Putra pada masa semester ganjil tahun ajaran 2025/2026 mengikuti Lomba LKTI Plan Protection Di Universitas Brawijaya pada Bulan Oktober 2025\n\nTentunya Michael tidak sendirian, bersama dengan 2 angkatan 22 dari Lab Information Retrieval yakni Alfian Riswandi dan Melysa Ramadiyanti, Mereka ber 3 melaksanakan Lomba Plan Protection Di Ub.",
+            'creators' => ['Michael Christia Putra', 'Alfian Riswandi', 'Melysa Ramadiyanti'],
         ],
         [
             'title' => 'Student Research Challenge',
             'year' => 2025,
             'category' => 'Perlombaan',
+            // Tidak ada frame detail di desain; memakai teks kartu Pencapaian.
             'description' => 'Tim Asisten Lab IR, Mengikuti SRC yang diadakan oleh ITPLN',
-            'creators' => ['Melysa Ramayana', 'Fitto Marcelindo'],
+            'creators' => ['Fitto Marcelindo'],
         ],
     ];
 

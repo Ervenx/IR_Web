@@ -6,12 +6,13 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 - Tahap 1 (Setup) selesai.
 - Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur`, `/pencapaian` masih placeholder di `resources/views/pages/*` (diisi di tahap 5–8).
-- Tahap 3 (Database) selesai. **Belum beres:** deskripsi lengkap 2 work (TODO di `DemoSeeder`, dari Figma node 129-162 dan 129-315) dan foto contoh asli (sekarang placeholder di `database/seeders/images/`) — menunggu Figma MCP tersambung.
+- Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
 ## Model & data
 
 - `Creator` / `Work` (`app/Models`), relasi `belongsToMany` lewat `creator_work`. Trait `Concerns\HasPhoto` memberi `photo_url` (fallback `public/images/placeholder-photo.svg`).
-- `Creator`: `status_label` ("Asisten Aktif IR 2023", publik), `short_status_label` ("Asisten Aktif IR 23", dashboard), scope `newestFirst()` (batch_year desc, name).
+- `Creator`: `status_label` ("Asisten Aktif IR 2023", publik), `short_status_label` ("Asisten Aktif IR 23", dashboard), scope `newestFirst()` (batch_year desc, lalu id asc = urutan ditambahkan, sesuai desain).
+- Foto creator/work di desain = latar garis gradasi ("Template Background Foto") + objek; tahun "20/26" ditempel oleh halaman, bukan bagian foto. Deskripsi work bisa berisi paragraf (dipisah baris kosong), jadi tampilkan dengan `whitespace-pre-line` atau `nl2br(e(...))`.
 - `Work`: slug otomatis dari title saat create/ubah judul (unik, akhiran -2, -3), `getRouteKeyName()` = `slug` (rute admin yang butuh id pakai `{work:id}`), `year_lines` (['20','26']), scope `newestFirst()` (year desc, created_at desc, id desc).
 - Upload: path disimpan relatif di disk `public` (`creators/...`, `works/...`). `APP_URL` harus sama dengan alamat server (lokal `http://127.0.0.1:8000`) supaya URL foto benar.
 - Seeder: `AdminSeeder` (updateOrCreate dari `config('lab.admin.*')`, gagal jelas kalau kosong) → `DemoSeeder` (5 creator, 4 work, idempoten; foto disalin dari `database/seeders/images/{creators,works}/<slug>.webp`). Mengganti foto contoh cukup menimpa file dengan nama yang sama.
