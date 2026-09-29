@@ -6,6 +6,16 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 - Tahap 1 (Setup) selesai.
 - Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur`, `/pencapaian` masih placeholder di `resources/views/pages/*` (diisi di tahap 5–8).
+- Tahap 3 (Database) selesai. **Belum beres:** deskripsi lengkap 2 work (TODO di `DemoSeeder`, dari Figma node 129-162 dan 129-315) dan foto contoh asli (sekarang placeholder di `database/seeders/images/`) — menunggu Figma MCP tersambung.
+
+## Model & data
+
+- `Creator` / `Work` (`app/Models`), relasi `belongsToMany` lewat `creator_work`. Trait `Concerns\HasPhoto` memberi `photo_url` (fallback `public/images/placeholder-photo.svg`).
+- `Creator`: `status_label` ("Asisten Aktif IR 2023", publik), `short_status_label` ("Asisten Aktif IR 23", dashboard), scope `newestFirst()` (batch_year desc, name).
+- `Work`: slug otomatis dari title saat create/ubah judul (unik, akhiran -2, -3), `getRouteKeyName()` = `slug` (rute admin yang butuh id pakai `{work:id}`), `year_lines` (['20','26']), scope `newestFirst()` (year desc, created_at desc, id desc).
+- Upload: path disimpan relatif di disk `public` (`creators/...`, `works/...`). `APP_URL` harus sama dengan alamat server (lokal `http://127.0.0.1:8000`) supaya URL foto benar.
+- Seeder: `AdminSeeder` (updateOrCreate dari `config('lab.admin.*')`, gagal jelas kalau kosong) → `DemoSeeder` (5 creator, 4 work, idempoten; foto disalin dari `database/seeders/images/{creators,works}/<slug>.webp`). Mengganti foto contoh cukup menimpa file dengan nama yang sama.
+- Tes memakai SQLite `:memory:` (`phpunit.xml`), jadi `database.sqlite` dev tidak terhapus. Factory: `Creator::factory()->active()/inactive()`, `Work::factory()->withCreators(n)`.
 
 ## Layout publik
 
@@ -87,7 +97,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 - `works`: id, title, slug (unique, otomatis dari judul), description (text), category (string), year (smallint), photo (path), timestamps.
 - `creator_work` (pivot): creator_id, work_id, FK cascade on delete, PK gabungan. Relasi `Creator::works()` dan `Work::creators()` (`belongsToMany`). Setiap work wajib ≥1 creator; hapus creator tidak menghapus work.
 - `users`: bawaan Laravel; admin dibuat `AdminSeeder` dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- Konten statis Home/Belajar/Struktur di `config/lab.php`. Seeder contoh: 4 creator, 4 work.
+- Konten statis Home/Belajar/Struktur di `config/lab.php`. Seeder contoh: 5 creator, 4 work (PRD menulis 4 creator; daftar dari user berisi 5).
 
 ## Struktur folder (rencana)
 
@@ -96,7 +106,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 - `resources/views/pages/` — home, belajar, struktur, pencapaian (index, show).
 - `resources/views/admin/` — login, creators, works.
 - `app/Http/Controllers/Admin/` — controller admin; controller publik di `app/Http/Controllers/`.
-- `config/lab.php` — konten statis dan nilai dari `.env` (sudah ada: `name`, `external_login_url`, `contact.*`, `social.*`).
+- `config/lab.php` — konten statis dan nilai dari `.env` (sudah ada: `name`, `external_login_url`, `admin.*`, `contact.*`, `social.*`).
 
 ## Variabel .env khusus
 
@@ -110,7 +120,8 @@ PHP, Composer, dan Node disediakan Laravel Herd (`%USERPROFILE%\.config\herd\bin
 composer install
 npm install
 cp .env.example .env && php artisan key:generate   # hanya saat clone baru
-php artisan migrate                                 # SQLite: database/database.sqlite
+php artisan storage:link                            # sekali saja
+php artisan migrate --seed                          # SQLite: database/database.sqlite (admin + data contoh)
 php artisan serve --no-reload                       # http://127.0.0.1:8000
 npm run dev                                         # terminal kedua (Vite + HMR)
 ```

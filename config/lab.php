@@ -28,6 +28,13 @@ return [
         'maps_embed_url' => 'https://maps.google.com/maps?q='.urlencode('Institut Teknologi PLN, Duri Kosambi, Cengkareng, Jakarta Barat').'&t=k&z=18&output=embed',
     ],
 
+    // Akun admin yang dibuat/diperbarui AdminSeeder.
+    'admin' => [
+        'name' => 'Admin Lab IR',
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     // Placeholder sampai link resmi tersedia.
     'social' => [
         'instagram' => '#',
