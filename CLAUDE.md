@@ -5,11 +5,18 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 ## Status
 
 - Tahap 1 (Setup) selesai.
-- Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur` masih placeholder di `resources/views/pages/*` (diisi di tahap 6–8).
+- Tahap 2 (Layout & komponen bersama) selesai. `/belajar` dan `/struktur` masih placeholder di `resources/views/pages/*` (diisi di tahap 7–8).
 - Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
 - Tahap 5 (Pencapaian) selesai: `/pencapaian` (sort work/creator, filter `?creator={slug}`), detail `/pencapaian/{slug}`.
+
+## Halaman Home (tahap 6 selesai)
+
+- Konten di `config/home.php` (hero, visi, misi, program, mata kuliah, tools); view `pages/home.blade.php` + partial `pages/home/{hero,visi-misi,program,mata-kuliah,tools}` dan `pages/home/partials/program-photo`. `@section('plain_background', '')` karena tiap section punya latar sendiri.
+- Aset di `public/images/home/` (`hero-bg.webp`, `partners/`, `programs/`, `tools/` WebP; `courses/*.svg` ikon dari Figma). `config/*.php` ikut dipindai Tailwind (`@source`), jadi kelas warna di config aman.
+- Program: tab desktop (`role=tab`, `aria-selected`, panah atas/bawah) + accordion mobile, state Alpine `active`/`photo`. Titik di bilah jendela foto = indikator foto kalau program punya >1 foto.
+- Smooth scroll di `app.css` hanya saat `prefers-reduced-motion: no-preference`. Navbar tidak sticky, section memakai `scroll-mt-4`.
 
 ## Halaman Pencapaian
 

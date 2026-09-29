@@ -4,6 +4,8 @@
 @source '../../storage/framework/views/*.php';
 @source "../**/*.blade.php";
 @source "../**/*.js";
+/* Kelas warna di konten config (mis. warna kotak ikon mata kuliah). */
+@source "../../config/*.php";
 
 /*
  * Token dari halaman "Design System" Figma (node 42-5), lihat docs/PRD.md.
@@ -89,6 +91,13 @@
 @layer base {
     html {
         font-family: var(--font-body);
+    }
+
+    /* Scroll halus ke anchor, kecuali pengguna meminta gerakan dikurangi. */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
     }
 
     [x-cloak] {
