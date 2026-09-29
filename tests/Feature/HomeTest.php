@@ -61,6 +61,20 @@ class HomeTest extends TestCase
             ->assertSeeInOrder(['id="program-tab-0"', 'aria-selected="true"'], false);
     }
 
+    public function test_program_active_style_is_only_bound_by_alpine(): void
+    {
+        $page = $this->get('/')->getContent();
+        $start = strpos($page, 'id="program"');
+        $html = substr($page, $start, strpos($page, 'id="mata-kuliah"') - $start);
+
+        // Kelas aktif di atribut class statis tidak dicabut Alpine, sehingga Praktikum tetap
+        // terlihat aktif setelah program lain dipilih. Gradasi hanya boleh ada di :class.
+        preg_match_all('/\sclass="([^"]*)"/', $html, $matches);
+        foreach ($matches[1] as $class) {
+            $this->assertStringNotContainsString('to-[#1D5069]', $class);
+        }
+    }
+
     public function test_all_courses_are_shown_with_existing_icons(): void
     {
         $response = $this->get('/');

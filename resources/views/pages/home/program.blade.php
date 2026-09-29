@@ -23,7 +23,8 @@
             <p class="mt-4 max-w-[412px] font-heading text-base leading-[1.2] xl:mt-5 xl:text-nav">{{ $program['description'] }}</p>
         </div>
 
-        {{-- Desktop / tablet lebar --}}
+        {{-- Desktop / tablet lebar. Warna aktif/non-aktif hanya lewat :class; jangan menaruh kelas aktif
+             di atribut class statis, karena Alpine tidak akan mencabutnya saat pindah program. --}}
         <div class="mt-10 hidden lg:mt-[60px] lg:grid lg:grid-cols-[285fr_528fr_387fr]">
             <div role="tablist" aria-label="Program laboratorium" aria-orientation="vertical" class="flex flex-col"
                  @keydown.arrow-down.prevent="move(1)" @keydown.arrow-up.prevent="move(-1)">
@@ -33,7 +34,7 @@
                             :tabindex="active === {{ $i }} ? 0 : -1" tabindex="{{ $i === 0 ? 0 : -1 }}"
                             @click="select({{ $i }})"
                             :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal border-transparent' : 'border-primary-light-active text-secondary-normal hover:bg-accent-light'"
-                            class="group flex h-[70px] items-center justify-between border px-5 text-left font-heading text-nav leading-[1.2] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal {{ $i === 0 ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal border-transparent' : 'border-primary-light-active' }}">
+                            class="group flex h-[70px] items-center justify-between border px-5 text-left font-heading text-nav leading-[1.2] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal">
                         <span>
                             <span :class="active === {{ $i }} ? 'text-neutral-normal' : 'text-neutral-dark-active'">{{ $number($i) }}</span>&nbsp;{{ $item['name'] }}
                         </span>
@@ -65,7 +66,7 @@
                                 :aria-expanded="(active === {{ $i }}).toString()" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}"
                                 @click="select({{ $i }})"
                                 :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal' : 'text-secondary-normal'"
-                                class="flex h-[60px] w-full items-center justify-between px-4 text-left font-heading text-lg font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal {{ $i === 0 ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal' : '' }}">
+                                class="flex h-[60px] w-full items-center justify-between px-4 text-left font-heading text-lg font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal">
                             <span><span :class="active === {{ $i }} ? 'text-neutral-normal' : 'text-neutral-dark-active'">{{ $number($i) }}</span>&nbsp;{{ $item['name'] }}</span>
                             <x-icon name="arrow-right" class="size-6 transition-transform" ::class="active === {{ $i }} && 'rotate-90'" />
                         </button>
