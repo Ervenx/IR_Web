@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PublicLayoutTest extends TestCase
 {
+    use RefreshDatabase;
+
     public static function pages(): array
     {
         return [
@@ -25,8 +28,9 @@ class PublicLayoutTest extends TestCase
             ->assertSee('© 2026 Laboratorium Information Retrieval', false)
             ->getContent();
 
-        // Menu aktif (desktop + mobile) hanya untuk halaman ini.
-        preg_match_all('/aria-current="page"[^>]*>\s*([^<]+?)\s*</', $html, $matches);
+        // Menu aktif (desktop + mobile) di navbar hanya untuk halaman ini.
+        $header = substr($html, strpos($html, '<header'), strpos($html, '</header>') - strpos($html, '<header'));
+        preg_match_all('/aria-current="page"[^>]*>\s*([^<]+?)\s*</', $header, $matches);
         $this->assertSame([$label, $label], $matches[1]);
     }
 

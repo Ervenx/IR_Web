@@ -5,10 +5,19 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 ## Status
 
 - Tahap 1 (Setup) selesai.
-- Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur`, `/pencapaian` masih placeholder di `resources/views/pages/*` (diisi di tahap 5–8).
+- Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur` masih placeholder di `resources/views/pages/*` (diisi di tahap 6–8).
 - Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
+- Tahap 5 (Pencapaian) selesai: `/pencapaian` (sort work/creator, filter `?creator={slug}`), detail `/pencapaian/{slug}`.
+
+## Halaman Pencapaian
+
+- `PencapaianController@index/show`, view `pages/pencapaian/{index,show}`, komponen `x-pencapaian.{work-card,creator-card,sort-tabs,empty}`, pagination `partials/pagination` (`->links('partials.pagination')`, `withQueryString()`). 9 work / 12 creator per halaman (konstanta di controller).
+- `sort` selain `creator` = work. `?creator={slug}` selalu tab Work + panel profil; slug salah → 404. Judul tab saat filter: `@section('full_title', 'Karya {nama} — Lab IR')` (layout mendukung `full_title`).
+- Creator punya kolom `slug` (trait `Models\Concerns\HasUniqueSlug`, dipakai juga oleh Work). Route key Creator tetap `id` (admin); slug hanya untuk filter publik.
+- Tombol Sort aktif & halaman aktif pagination: gradasi `-55.32deg accent → primary` dari Figma. Kartu hover/fokus: border `primary-normal` (kartu pertama di frame 122-370).
+- Detail: banner = latar `templates/template-work.jpg` + foto work di tengah dengan tepi dipudarkan (`mask-image`), tahun kanan atas, badge kategori + kotak judul kiri bawah, foto creator (link ke filter) kanan bawah; deskripsi per paragraf `nl2br(e(...))`. Back kembali ke `url()->previous()` kalau berasal dari `/pencapaian`. Tetap memakai layout publik (navbar, Contact Us, footer).
 
 ## Area admin
 
@@ -108,7 +117,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 
 ## Tabel
 
-- `creators`: id, name, batch_year (smallint), is_active (bool), photo (path), timestamps. Label: "Asisten Aktif IR 23" / "Asisten IR 23".
+- `creators`: id, name, slug (unique, dari nama), batch_year (smallint), is_active (bool), photo (path), timestamps. Label: "Asisten Aktif IR 23" / "Asisten IR 23".
 - `works`: id, title, slug (unique, otomatis dari judul), description (text), category (string), year (smallint), photo (path), timestamps.
 - `creator_work` (pivot): creator_id, work_id, FK cascade on delete, PK gabungan. Relasi `Creator::works()` dan `Work::creators()` (`belongsToMany`). Setiap work wajib ≥1 creator; hapus creator tidak menghapus work.
 - `users`: bawaan Laravel; admin dibuat `AdminSeeder` dari `ADMIN_EMAIL`/`ADMIN_PASSWORD`.

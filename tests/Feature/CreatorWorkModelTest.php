@@ -53,6 +53,21 @@ class CreatorWorkModelTest extends TestCase
         $this->assertSame('lkti-plan-protection', $taken->fresh()->slug);
     }
 
+    public function test_creator_slug_is_generated_from_name_and_kept_unique(): void
+    {
+        $first = Creator::factory()->create(['name' => 'Melysa Ramadiyanti']);
+        $second = Creator::factory()->create(['name' => 'Melysa Ramadiyanti']);
+
+        $this->assertSame('melysa-ramadiyanti', $first->slug);
+        $this->assertSame('melysa-ramadiyanti-2', $second->slug);
+
+        $second->update(['name' => 'Melysa Baru']);
+        $this->assertSame('melysa-baru', $second->fresh()->slug);
+
+        // Route key creator tetap id (rute admin memakai id).
+        $this->assertSame($first->id, $first->getRouteKey());
+    }
+
     public function test_slug_is_the_route_key(): void
     {
         $work = Work::factory()->create(['title' => 'Student Research Challenge']);

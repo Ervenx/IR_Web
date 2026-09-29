@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasPhoto;
+use App\Models\Concerns\HasUniqueSlug;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Creator extends Model
 {
     /** @use HasFactory<\Database\Factories\CreatorFactory> */
-    use HasFactory, HasPhoto;
+    use HasFactory, HasPhoto, HasUniqueSlug;
 
     protected $fillable = [
         'name',
@@ -27,6 +28,14 @@ class Creator extends Model
             'batch_year' => 'integer',
             'is_active' => 'boolean',
         ];
+    }
+
+    /**
+     * Slug dipakai filter publik /pencapaian?creator={slug}. Route key tetap id (rute admin).
+     */
+    protected function slugSource(): string
+    {
+        return 'name';
     }
 
     public function works(): BelongsToMany

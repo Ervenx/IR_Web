@@ -4,13 +4,16 @@ use App\Http\Controllers\Admin\CreatorController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\WorkController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PencapaianController;
 use Illuminate\Support\Facades\Route;
 
 // Sementara: halaman placeholder. Isi tiap halaman dibuat di tahapnya masing-masing.
 Route::view('/', 'pages.home')->name('home');
 Route::view('/belajar', 'pages.belajar')->name('belajar');
 Route::view('/struktur', 'pages.struktur')->name('struktur');
-Route::view('/pencapaian', 'pages.pencapaian')->name('pencapaian.index');
+
+Route::get('/pencapaian', [PencapaianController::class, 'index'])->name('pencapaian.index');
+Route::get('/pencapaian/{work}', [PencapaianController::class, 'show'])->name('pencapaian.show');
 
 Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:contact')

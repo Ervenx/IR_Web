@@ -1,6 +1,7 @@
 {{--
     Layout publik. Setiap halaman mengisi:
     - @section('title', '...')        judul tab (otomatis ditambah nama lab)
+    - @section('full_title', '...')   opsional, judul tab utuh tanpa tambahan
     - @section('description', '...')  meta description
     - @section('content')             isi halaman
     - @section('plain_background')    opsional, matikan latar grid
@@ -10,7 +11,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@hasSection('title')@yield('title') · @endif{{ config('lab.name') }}</title>
+    @php
+        // Isi @section inline sudah di-escape oleh Blade, jadi aman dicetak mentah.
+        $pageTitle = View::hasSection('full_title')
+            ? View::getSection('full_title')
+            : (View::hasSection('title') ? View::getSection('title').' · ' : '').e(config('lab.name'));
+    @endphp
+    <title>{!! $pageTitle !!}</title>
     <meta name="description" content="@yield('description', 'Laboratorium Information Retrieval, Institut Teknologi PLN.')">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
