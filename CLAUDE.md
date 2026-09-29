@@ -21,7 +21,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 ## Halaman Struktur (tahap 7 selesai)
 
 - Konten di `config/struktur.php` (header, `periode` label kartu, panel `tim`, `kepala`, 9 `pengurus` urut baris desain). View `pages/struktur.blade.php`, kartu `x-struktur.card` (variant `kepala`/`pengurus`).
-- Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
+- Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Hover/fokus (kartu `tabindex=0`): bingkai foto naik keluar dari map. Jangan beri `overflow-hidden` pada kartu (memotong pop-up dan membuat Chromium mengabaikan clip-path pada backdrop blur). Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
 - Grid pengurus 1 kolom < 640px, 2 kolom sm, 3 kolom lg.
 
 ## Halaman Pencapaian
