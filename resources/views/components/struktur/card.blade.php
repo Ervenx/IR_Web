@@ -22,20 +22,21 @@
              class="group relative isolate rounded-t-[6.7cqw] rounded-b-[1.7cqw] bg-neutral-normal-hover outline-none hover:z-10 focus-visible:z-10 focus-visible:ring-3 focus-visible:ring-primary-normal focus-visible:ring-offset-2 {{ $kepala ? 'aspect-square' : 'aspect-[386/380]' }}">
         {{-- Bingkai belakang (miring ke kiri): naik sedikit saat hover. --}}
         <div class="absolute inset-0 {{ $lift }} group-hover:-translate-y-[12%] group-focus-visible:-translate-y-[12%]" aria-hidden="true">
-            <div class="absolute top-[8.87%] left-[8.11%] h-[81.86%] w-[80.59%] -rotate-[1.35deg] rounded-[3.34cqw] border border-neutral-dark-active bg-[#D9D9D9] p-[2.49%]">
+            <div class="absolute top-[10.79%] left-[8.11%] h-[81.86%] w-[80.59%] -rotate-[1.35deg] rounded-[3.34cqw] border border-neutral-dark-active bg-[#D9D9D9] p-[2.49%]">
                 <div class="size-full rounded-[2.38cqw] border border-neutral-dark-hover bg-cover bg-left" style="background-image: url('{{ asset('images/struktur/bingkai-bg.webp') }}')"></div>
             </div>
         </div>
 
         {{-- Bingkai depan + sosok + teks: naik lebih tinggi, keluar dari map. --}}
         <div class="absolute inset-0 {{ $lift }} group-hover:-translate-y-[24%] group-focus-visible:-translate-y-[24%]">
-            <div class="absolute top-[8.87%] left-[10.45%] h-[81.86%] w-[80.59%] rotate-[1.52deg] rounded-[3.34cqw] border border-neutral-dark-active bg-[#D9D9D9] p-[2.49%] {{ $lift }} group-hover:shadow-[0_12px_28px_rgba(6,20,29,0.28)] group-focus-visible:shadow-[0_12px_28px_rgba(6,20,29,0.28)]" aria-hidden="true">
-                <div class="size-full rounded-[2.38cqw] border border-neutral-dark-hover bg-cover bg-left" style="background-image: url('{{ asset('images/struktur/bingkai-bg.webp') }}')"></div>
+            <div class="absolute top-[8.87%] left-[10.45%] h-[81.86%] w-[80.59%] rotate-[1.52deg] rounded-[3.34cqw] border border-neutral-dark-active bg-[#D9D9D9] p-[2.49%] {{ $lift }} group-hover:shadow-[0_12px_28px_rgba(6,20,29,0.28)] group-focus-visible:shadow-[0_12px_28px_rgba(6,20,29,0.28)]">
+                {{-- Foto disusun dalam koordinat bingkai (Figma), jadi mengisi bingkai sampai dasar dan ikut miring. --}}
+                <div class="relative size-full overflow-hidden rounded-[2.38cqw] border border-neutral-dark-hover bg-cover bg-left" style="background-image: url('{{ asset('images/struktur/bingkai-bg.webp') }}')">
+                    <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}, {{ $person['position'] }}"
+                         width="{{ $kepala ? 918 : 591 }}" height="{{ $kepala ? 918 : 591 }}" loading="lazy"
+                         class="absolute inset-0 size-full object-cover">
+                </div>
             </div>
-
-            <img src="{{ asset($person['photo']) }}" alt="{{ $person['name'] }}, {{ $person['position'] }}"
-                 width="{{ $kepala ? 918 : 591 }}" height="{{ $kepala ? 918 : 591 }}" loading="lazy"
-                 class="absolute top-[10.91%] left-[12.46%] h-[77.78%] w-[76.58%] object-contain">
 
             <p class="absolute top-[16.2%] right-[12.85%] text-right font-heading leading-[1.2] font-bold text-secondary-normal" aria-hidden="true">
                 <span class="block text-[6.55cqw]">Our</span>
