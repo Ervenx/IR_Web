@@ -96,6 +96,33 @@
     }
 }
 
+/* Komponen form dashboard admin (Figma: 249-808, 429-1029). Utility setelahnya tetap bisa menimpa. */
+@layer components {
+    .admin-label {
+        @apply block font-heading text-xl leading-[1.2] font-medium text-secondary-normal xl:text-[26.72px];
+    }
+
+    .admin-input {
+        @apply block h-[60px] w-full border border-accent-normal bg-neutral-normal px-4 font-body text-base leading-[1.2] text-secondary-normal placeholder:text-neutral-dark-active focus:outline-2 focus:-outline-offset-1 focus:outline-primary-normal xl:text-[21.38px];
+    }
+
+    .admin-error {
+        @apply mt-2 font-body text-sm text-red-700;
+    }
+
+    .admin-btn-submit {
+        @apply flex h-[61px] w-full items-center justify-center gap-2.5 bg-accent-normal p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-accent-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-normal active:bg-accent-normal-active xl:text-button;
+    }
+
+    .admin-btn-outline {
+        @apply inline-flex h-[61px] items-center gap-2.5 border border-secondary-normal bg-neutral-normal px-2.5 font-heading text-xl text-secondary-normal transition-colors hover:bg-primary-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal xl:text-button;
+    }
+
+    .admin-btn-dark {
+        @apply inline-flex h-[61px] items-center justify-between gap-2.5 bg-secondary-normal p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-secondary-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal active:bg-secondary-normal-active xl:text-button;
+    }
+}
+
 /* Latar pola grid tipis area konten (Figma: Rectangle 136 di frame Pencapaian). */
 @utility bg-lab-grid {
     background-color: var(--color-neutral-normal);

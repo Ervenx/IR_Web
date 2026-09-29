@@ -8,6 +8,20 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Tahap 2 (Layout & komponen bersama) selesai. `/`, `/belajar`, `/struktur`, `/pencapaian` masih placeholder di `resources/views/pages/*` (diisi di tahap 5–8).
 - Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
+- Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
+
+## Area admin
+
+- Rute di `routes/web.php` grup `admin.`: `admin.login` (guest), `admin.logout`, `admin.creators.*`, `admin.works.*` (resource tanpa show; Work di-bind `->scoped(['work' => 'id'])`, jadi URL admin pakai id walau route key publik = slug). Redirect tamu/pengguna diatur di `bootstrap/app.php`.
+- Login: `Admin\LoginController` + `Admin\LoginRequest` (throttle 5/menit per email+IP, regenerate session). Selalu masuk ke `/admin/creators`.
+- CRUD: `Admin\CreatorController`, `Admin\WorkController`, Form Request `Admin\CreatorRequest`/`WorkRequest`. Foto via trait `Admin\Concerns\ManagesPhotos` (disk public, nama hash; file lama dihapus saat diganti/dihapus). `WorkRequest::prepareForValidation` membuang dropdown creator kosong lalu merapatkan indeks; view form melakukan hal yang sama pada old input.
+- Urutan dashboard: Creator = id asc (kartu baru di akhir, sesuai frame "After Tambah"); Work = `newestFirst()`. Flash `status` + `highlight` (id kartu yang baru dibuat/diubah diberi border accent dan di-scroll ke tengah).
+- View: `layouts/admin.blade.php` (`@section('guest', '')` untuk halaman tanpa navbar), `admin/{auth,creators,works}`, komponen `x-admin.{navbar,page-header,card-menu,delete-dialog,photo-input,template-box}`, `x-icon` (ikon Feather, sama dengan Figma).
+- Alpine: `resources/js/admin.js` (`creatorPicker`, `photoInput`), didaftarkan di `app.js`. Halaman index memakai `x-data="{ deleting: null }"`; kartu memakai `menuOpen`.
+- Kelas form admin di `app.css` (`@layer components`): `admin-label`, `admin-input`, `admin-error`, `admin-btn-submit`, `admin-btn-outline`, `admin-btn-dark`.
+- Template Background Foto: `public/templates/template-creator.jpg` (1:1) dan `template-work.jpg` (387:350), dari latar gradasi Figma dengan crop kartu.
+- Pesan validasi & auth Bahasa Indonesia di `lang/id/` (`APP_LOCALE=id`). Warna merah Delete `#9C0C0C` dari desain (bukan token).
+
 ## Model & data
 
 - `Creator` / `Work` (`app/Models`), relasi `belongsToMany` lewat `creator_work`. Trait `Concerns\HasPhoto` memberi `photo_url` (fallback `public/images/placeholder-photo.svg`).
