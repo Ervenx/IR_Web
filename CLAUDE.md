@@ -5,7 +5,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 ## Status
 
 - Tahap 1 (Setup) selesai.
-- Tahap 2 (Layout & komponen bersama) selesai. `/belajar` dan `/struktur` masih placeholder di `resources/views/pages/*` (diisi di tahap 7–8).
+- Tahap 2 (Layout & komponen bersama) selesai. `/belajar` masih placeholder di `resources/views/pages/belajar.blade.php` (diisi di tahap 8).
 - Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
@@ -17,6 +17,12 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Aset di `public/images/home/` (`hero-bg.webp`, `partners/`, `programs/`, `tools/` WebP; `courses/*.svg` ikon dari Figma). `config/*.php` ikut dipindai Tailwind (`@source`), jadi kelas warna di config aman.
 - Program: tab desktop (`role=tab`, `aria-selected`, panah atas/bawah) + accordion mobile, state Alpine `active`/`photo`. Titik di bilah jendela foto = indikator foto kalau program punya >1 foto.
 - Smooth scroll di `app.css` hanya saat `prefers-reduced-motion: no-preference`. Navbar tidak sticky, section memakai `scroll-mt-4`.
+
+## Halaman Struktur (tahap 7 selesai)
+
+- Konten di `config/struktur.php` (header, `periode` label kartu, panel `tim`, `kepala`, 9 `pengurus` urut baris desain). View `pages/struktur.blade.php`, kartu `x-struktur.card` (variant `kepala`/`pengurus`).
+- Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
+- Grid pengurus 1 kolom < 640px, 2 kolom sm, 3 kolom lg.
 
 ## Halaman Pencapaian
 
