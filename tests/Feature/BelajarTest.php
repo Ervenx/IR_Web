@@ -1,0 +1,135 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class BelajarTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public static function topics(): array
+    {
+        $topics = (require __DIR__.'/../../config/belajar.php')['topics'];
+
+        return collect(array_keys($topics))->mapWithKeys(fn ($slug) => [$slug => [$slug]])->all();
+    }
+
+    public function test_page_renders_with_belajar_menu_active_and_three_tabs(): void
+    {
+        $html = $this->get('/belajar')
+            ->assertOk()
+            ->assertSee('<title>Belajar · Laboratorium Information Retrieval</title>', false)
+            ->assertSee('<meta name="description" content="'.e(config('belajar.meta.description')).'">', false)
+            ->assertSee('Belajar Teknik Pengumpulan Data')
+            ->assertSee('role="tablist"', false)
+            ->getContent();
+
+        $header = substr($html, strpos($html, '<header'), strpos($html, '</header>') - strpos($html, '<header'));
+        preg_match_all('/aria-current="page"[^>]*>\s*([^<]+?)\s*</', $header, $matches);
+        $this->assertSame(['Belajar', 'Belajar'], $matches[1]);
+
+        foreach (['web-scraping' => 'Web Scraping', 'web-crawling' => 'Web Crawling', 'api' => 'API'] as $slug => $label) {
+            $this->assertStringContainsString('id="'.$slug.'"', $html, "Anchor #{$slug} untuk tautan footer");
+            $this->assertStringContainsString('id="tab-'.$slug.'"', $html);
+            $this->assertStringContainsString('id="panel-'.$slug.'"', $html);
+            $this->assertStringContainsString('aria-controls="panel-'.$slug.'"', $html);
+            $this->assertStringContainsString($label, $html);
+        }
+    }
+
+    public function test_footer_links_open_the_matching_tab_hash(): void
+    {
+        $this->get('/')
+            ->assertSee('href="'.route('belajar').'#web-scraping"', false)
+            ->assertSee('href="'.route('belajar').'#web-crawling"', false)
+            ->assertSee('href="'.route('belajar').'#api"', false);
+    }
+
+    #[DataProvider('topics')]
+    public function test_topic_config_structure_is_valid(string $slug): void
+    {
+        $topic = config("belajar.topics.{$slug}");
+
+        $this->assertNotEmpty($topic['label']);
+        $this->assertNotEmpty($topic['video']['title']);
+        $this->assertNotEmpty($topic['video']['description']);
+        $this->assertArrayHasKey('mp4', $topic['video']);
+        $this->assertArrayHasKey('youtube', $topic['video']);
+
+        $this->assertCount(3, $topic['quiz'], "{$slug}: harus tepat 3 soal");
+        foreach ($topic['quiz'] as $i => $question) {
+            $this->assertNotEmpty($question['question'], "{$slug} soal {$i}");
+            $this->assertCount(3, $question['options'], "{$slug} soal {$i}: harus 3 pilihan");
+            $this->assertIsInt($question['answer']);
+            $this->assertArrayHasKey($question['answer'], $question['options'], "{$slug} soal {$i}: indeks jawaban tidak valid");
+            $this->assertNotEmpty($question['explanation'], "{$slug} soal {$i}: penjelasan kosong");
+        }
+
+        $this->assertMatchesRegularExpression('/^\w+\.py$/', $topic['code']['filename']);
+        $this->assertNotSame('', trim($topic['code']['source']));
+    }
+
+    #[DataProvider('topics')]
+    public function test_sample_code_does_not_access_the_internet(string $slug): void
+    {
+        $source = config("belajar.topics.{$slug}.code.source");
+
+        foreach (['requests', 'urllib', 'pyfetch', 'http.client', 'socket'] as $forbidden) {
+            $this->assertStringNotContainsString($forbidden, $source, "{$slug}: kode contoh memakai {$forbidden}");
+        }
+    }
+
+    public function test_video_placeholder_shown_when_source_is_null(): void
+    {
+        foreach (array_keys(config('belajar.topics')) as $slug) {
+            config(["belajar.topics.{$slug}.video.mp4" => null, "belajar.topics.{$slug}.video.youtube" => null]);
+        }
+
+        $html = $this->get('/belajar')->getContent();
+
+        $this->assertSame(3, substr_count($html, 'Video segera hadir'));
+        $this->assertStringNotContainsString('<video', $html);
+        $this->assertStringNotContainsString('youtube-nocookie', $html);
+    }
+
+    public function test_mp4_and_youtube_sources_render_players(): void
+    {
+        config([
+            'belajar.topics.web-scraping.video.mp4' => 'videos/web-scraping.mp4',
+            'belajar.topics.api.video.youtube' => 'abc123XYZ_-',
+        ]);
+
+        $html = $this->get('/belajar')->getContent();
+
+        $this->assertStringContainsString('<video controls preload="none"', $html);
+        $this->assertStringContainsString(asset('videos/web-scraping.mp4'), $html);
+        // iframe YouTube hanya disiapkan di <template>, baru dipasang setelah tombol play diklik.
+        $this->assertMatchesRegularExpression('/<template x-if="playing">\s*<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc123XYZ_-/', $html);
+        $this->assertSame(1, substr_count($html, 'Video segera hadir'));
+    }
+
+    public function test_sample_code_and_quiz_are_passed_to_the_page(): void
+    {
+        $response = $this->get('/belajar');
+
+        foreach (config('belajar.topics') as $slug => $topic) {
+            $response->assertSee($topic['code']['filename'])
+                ->assertSee('id="editor-'.$slug.'"', false);
+        }
+
+        // Kode awal juga ada di textarea (tetap terlihat tanpa JavaScript).
+        $response->assertSee('from bs4 import BeautifulSoup');
+    }
+
+    public function test_thumbnail_files_exist(): void
+    {
+        foreach (config('belajar.topics') as $topic) {
+            if ($topic['video']['thumbnail']) {
+                $this->assertFileExists(public_path($topic['video']['thumbnail']));
+            }
+        }
+    }
+}

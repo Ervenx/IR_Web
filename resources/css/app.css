@@ -132,6 +132,29 @@
     }
 }
 
+/* Pewarnaan sintaks editor Python halaman Belajar (warna dari Figma 77-336). */
+@layer components {
+    .tok-comment {
+        color: #999999;
+    }
+
+    .tok-string {
+        color: var(--color-tersier-normal);
+    }
+
+    .tok-number {
+        color: var(--color-accent-light-active);
+    }
+
+    .tok-keyword {
+        color: var(--color-primary-normal);
+    }
+
+    .tok-builtin {
+        color: var(--color-accent-normal);
+    }
+}
+
 /* Latar pola grid tipis area konten (Figma: Rectangle 136 di frame Pencapaian). */
 @utility bg-lab-grid {
     background-color: var(--color-neutral-normal);

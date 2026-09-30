@@ -5,7 +5,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 ## Status
 
 - Tahap 1 (Setup) selesai.
-- Tahap 2 (Layout & komponen bersama) selesai. `/belajar` masih placeholder di `resources/views/pages/belajar.blade.php` (diisi di tahap 8).
+- Tahap 2 (Layout & komponen bersama) selesai.
 - Tahap 3 (Database) selesai. Deskripsi lengkap hanya ada di desain untuk Data Warehouse (129-162) dan LKTI Plan Protection (129-315); Blockchain dan SRC memakai teks kartu. Foto contoh disusun dari aset Figma (latar template + orang/mockup, tanpa teks tahun).
 
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
@@ -23,6 +23,14 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Konten di `config/struktur.php` (header, `periode` label kartu, panel `tim`, `kepala`, 9 `pengurus` urut baris desain). View `pages/struktur.blade.php`, kartu `x-struktur.card` (variant `kepala`/`pengurus`).
 - Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Hover/fokus (kartu `tabindex=0`): bingkai foto naik keluar dari map. Jangan beri `overflow-hidden` pada kartu (memotong pop-up dan membuat Chromium mengabaikan clip-path pada backdrop blur). Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
 - Grid pengurus 1 kolom < 640px, 2 kolom sm, 3 kolom lg.
+
+## Halaman Belajar (tahap 8 selesai)
+
+- Konten di `config/belajar.php`: header + `topics` (`web-scraping`, `web-crawling`, `api`), masing-masing `label`, `icon`, `video` (`title`, `description`, `thumbnail`, `mp4`, `youtube`), `quiz` (tepat 3 soal × 3 pilihan, `answer` indeks, `explanation`), `code` (`filename`, `source`). Konten Web Crawling & API masih draf (`// DRAFT`).
+- Video: `mp4` (path di `public/`) → `<video>`; `youtube` (ID) → iframe youtube-nocookie dimuat setelah klik; keduanya null → placeholder "Video segera hadir". Komponen `x-belajar.video`, ikon tab `x-belajar.topic-icon`.
+- Alpine `belajarPage` (`resources/js/belajar/page.js`): tab sinkron dengan hash (`replaceState`, panah/Home/End), quiz per topik, editor = `textarea` transparan di atas `pre` hasil `highlight.js` (kelas `.tok-*` di `app.css`). Tab di editor menyisipkan 4 spasi; Esc lalu Tab untuk keluar.
+- Runner: `python-runner.js` (satu module worker bersama, batas 10 detik sejak event `started`; lewat batas → worker diganti + warmup) dan `python.worker.js` (Pyodide 314.0.7 dari jsDelivr + beautifulsoup4, `globals` baru tiap Run). Worker diimpor via `?worker&url` (`worker.format: 'es'` di `vite.config.js`); kalau URL worker beda origin (server Vite saat dev, CDN) dibungkus blob `import`, karena `new Worker` lintas origin ditolak browser.
+- Kode contoh tidak boleh mengakses internet (tes melarang `requests`, `urllib`, `pyfetch`, `http.client`, `socket`); data ditulis sebagai string di kode.
 
 ## Halaman Pencapaian
 

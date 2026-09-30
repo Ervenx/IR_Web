@@ -10,4 +10,8 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    // Worker Python (halaman Belajar) adalah module worker yang memakai import() dinamis.
+    worker: {
+        format: 'es',
+    },
 });
