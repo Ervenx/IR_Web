@@ -13,7 +13,7 @@
             Alamat yang Anda buka mungkin salah ketik, atau halamannya sudah dipindahkan.
         </p>
         <a href="{{ route('home') }}"
-           class="mt-8 inline-flex h-[52px] items-center justify-center gap-2.5 bg-primary-normal px-6 font-heading text-xl text-neutral-normal transition-colors hover:bg-primary-normal-hover active:bg-primary-normal-active xl:h-[61px] xl:text-button">
+           class="mt-8 inline-flex h-[52px] items-center justify-center gap-2.5 bg-primary-normal-hover px-6 font-heading text-xl text-neutral-normal transition-colors hover:bg-primary-normal-active active:bg-primary-dark xl:h-[61px] xl:text-button">
             <x-icon name="arrow-left" />
             Kembali ke Home
         </a>

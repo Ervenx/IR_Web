@@ -18,7 +18,7 @@
             </button>
         </form>
 
-        <a href="{{ $createUrl }}" class="flex h-[61px] items-center justify-center gap-2.5 bg-accent-normal p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-accent-normal-hover active:bg-accent-normal-active sm:w-[183px] xl:text-button">
+        <a href="{{ $createUrl }}" class="flex h-[61px] items-center justify-center gap-2.5 bg-accent-dark-hover p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-accent-dark-active active:bg-accent-darker sm:w-[183px] xl:text-button">
             Add New
             <x-icon name="plus" />
         </a>
@@ -28,6 +28,6 @@
 @if ($search !== '')
     <p class="mt-6 font-heading text-base">
         Hasil pencarian "<span class="font-medium">{{ $search }}</span>".
-        <a href="{{ $searchUrl }}" class="text-primary-normal underline hover:text-primary-dark">Hapus pencarian</a>
+        <a href="{{ $searchUrl }}" class="text-primary-normal-hover underline hover:text-primary-dark">Hapus pencarian</a>
     </p>
 @endif

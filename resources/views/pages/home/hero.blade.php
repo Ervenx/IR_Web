@@ -17,7 +17,7 @@
         <p class="mt-6 max-w-[798px] font-heading text-base leading-[1.2] xl:mt-10 xl:text-nav">{{ $hero['description'] }}</p>
 
         <div class="mt-8 flex flex-wrap justify-center gap-4 xl:mt-10 xl:gap-[50px]">
-            <a href="#kontak" class="inline-flex h-[50px] items-center justify-center border-2 border-secondary-normal bg-primary-normal px-5 font-body text-caption font-medium text-neutral-normal transition-colors hover:bg-primary-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark active:bg-primary-normal-active">
+            <a href="#kontak" class="inline-flex h-[50px] items-center justify-center border-2 border-secondary-normal bg-primary-normal-hover px-5 font-body text-caption font-medium text-neutral-normal transition-colors hover:bg-primary-normal-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark active:bg-primary-normal-active">
                 Contact Us
             </a>
             <a href="#program" class="inline-flex h-[50px] items-center justify-center border-2 border-secondary-normal bg-neutral-normal/70 px-5 font-body text-caption font-medium text-secondary-normal transition-colors hover:bg-primary-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">

@@ -57,7 +57,7 @@
             <img src="{{ asset('images/struktur/panel-tab.svg') }}" alt="" class="absolute inset-0 size-full">
         </div>
 
-        <p class="absolute top-[67.3%] left-[4.2%] flex h-[8.47%] items-center justify-center bg-accent-normal px-[3%] font-heading leading-[1.2] font-bold text-neutral-normal {{ $kepala ? 'w-[35.1%] text-[4.07cqw]' : 'w-[34.5%] text-[4.01cqw]' }}">
+        <p class="absolute top-[67.3%] left-[4.2%] flex h-[8.47%] items-center justify-center bg-accent-normal px-[3%] font-heading leading-[1.2] font-bold text-secondary-normal {{ $kepala ? 'w-[35.1%] text-[4.07cqw]' : 'w-[34.5%] text-[4.01cqw]' }}">
             {{ $person['position'] }}
         </p>
 

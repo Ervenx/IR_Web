@@ -33,7 +33,7 @@
                             aria-controls="program-panel-{{ $i }}" :aria-selected="(active === {{ $i }}).toString()" aria-selected="{{ $i === 0 ? 'true' : 'false' }}"
                             :tabindex="active === {{ $i }} ? 0 : -1" tabindex="{{ $i === 0 ? 0 : -1 }}"
                             @click="select({{ $i }})"
-                            :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal border-transparent' : 'border-primary-light-active text-secondary-normal hover:bg-accent-light'"
+                            :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal-hover to-[#1D5069] text-neutral-normal border-transparent' : 'border-primary-light-active text-secondary-normal hover:bg-accent-light'"
                             class="group flex h-[70px] items-center justify-between border px-5 text-left font-heading text-nav leading-[1.2] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal">
                         <span>
                             <span :class="active === {{ $i }} ? 'text-neutral-normal' : 'text-neutral-dark-active'">{{ $number($i) }}</span>&nbsp;{{ $item['name'] }}
@@ -50,7 +50,7 @@
                      class="col-span-2 grid grid-cols-[528fr_387fr] focus-visible:outline-2 focus-visible:outline-primary-normal">
                     @include('pages.home.partials.program-photo', ['item' => $item, 'i' => $i])
                     <div class="border border-primary-light-active p-10">
-                        <h3 class="font-heading text-button leading-[1.2] font-medium whitespace-pre text-accent-normal">{{ $number($i) }}  {{ $item['name'] }}</h3>
+                        <h3 class="font-heading text-button leading-[1.2] font-medium whitespace-pre text-accent-dark">{{ $number($i) }}  {{ $item['name'] }}</h3>
                         <p class="mt-10 font-heading text-nav leading-[1.2] text-justify">{{ $item['description'] }}</p>
                     </div>
                 </div>
@@ -65,7 +65,7 @@
                         <button type="button" id="program-acc-{{ $i }}" aria-controls="program-acc-panel-{{ $i }}"
                                 :aria-expanded="(active === {{ $i }}).toString()" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}"
                                 @click="select({{ $i }})"
-                                :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal to-[#1D5069] text-neutral-normal' : 'text-secondary-normal'"
+                                :class="active === {{ $i }} ? 'bg-linear-to-r from-primary-normal-hover to-[#1D5069] text-neutral-normal' : 'text-secondary-normal'"
                                 class="flex h-[60px] w-full items-center justify-between px-4 text-left font-heading text-lg font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent-normal">
                             <span><span :class="active === {{ $i }} ? 'text-neutral-normal' : 'text-neutral-dark-active'">{{ $number($i) }}</span>&nbsp;{{ $item['name'] }}</span>
                             <x-icon name="arrow-right" class="size-6 transition-transform" ::class="active === {{ $i }} && 'rotate-90'" />

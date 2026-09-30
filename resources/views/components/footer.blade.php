@@ -24,11 +24,11 @@
         ],
     ];
     $heading = 'font-heading text-lg font-bold leading-[1.2] text-neutral-normal xl:text-button';
-    $link = 'font-heading text-base font-medium leading-[1.2] text-neutral-normal-active transition-colors hover:text-neutral-normal hover:underline xl:text-button';
+    $link = 'font-heading text-base font-medium leading-[1.2] text-neutral-normal underline-offset-4 transition-colors hover:underline xl:text-button';
 @endphp
 
-{{-- Gradasi diambil dari render Figma (#3E94AF -> #1D5069); tidak ada di token. --}}
-<footer class="bg-linear-to-b from-[#3E94AF] to-[#1D5069] text-neutral-normal">
+{{-- Gradasi Figma #3E94AF -> #1D5069; awal digelapkan ke primary-normal-hover supaya teks putih lolos WCAG AA. --}}
+<footer class="focus-on-dark bg-linear-to-b from-primary-normal-hover to-[#1D5069] text-neutral-normal">
     <div class="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6 xl:px-0 xl:pt-20">
         <img src="{{ Vite::asset('resources/images/logo-ir-white.png') }}" alt="Logo Lab IR" width="82" height="79" loading="lazy" class="h-auto w-16 xl:w-[82px]">
         <p class="mt-6 max-w-[387px] font-heading text-lg font-medium leading-[1.2] xl:mt-9 xl:text-button">

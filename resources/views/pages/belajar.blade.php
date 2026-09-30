@@ -36,7 +36,7 @@
                         :aria-selected="(active === @js($slug)).toString()" aria-selected="{{ $loop->first ? 'true' : 'false' }}"
                         :tabindex="active === @js($slug) ? 0 : -1" tabindex="{{ $loop->first ? 0 : -1 }}"
                         @click="select(@js($slug))"
-                        :class="active === @js($slug) ? 'bg-primary-normal text-neutral-normal border-primary-normal' : 'bg-neutral-normal text-secondary-normal border-accent-normal hover:bg-accent-light-hover'"
+                        :class="active === @js($slug) ? 'bg-primary-normal-hover text-neutral-normal border-primary-normal-hover' : 'bg-neutral-normal text-secondary-normal border-accent-normal hover:bg-accent-light-hover'"
                         class="flex h-[52px] items-center justify-center gap-2.5 border px-4 font-heading text-lg leading-[1.2] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal xl:h-[61px] xl:px-[18px] xl:text-button">
                     <x-belajar.topic-icon :name="$topic['icon']" />
                     {{ $topic['label'] }}
@@ -50,6 +50,7 @@
         @foreach ($b['topics'] as $slug => $topic)
             <section id="panel-{{ $slug }}" role="tabpanel" aria-labelledby="tab-{{ $slug }}" tabindex="-1"
                      x-show="active === @js($slug)" @unless ($loop->first) x-cloak @endunless class="mt-8 xl:mt-10">
+                <h2 class="sr-only">{{ $topic['label'] }}</h2>
                 <div class="grid gap-5 lg:grid-cols-[692fr_488fr]">
                     <x-belajar.video :video="$topic['video']" :slug="$slug" />
 
@@ -82,7 +83,7 @@
                                                 <span class="flex size-[25px] shrink-0 items-center justify-center rounded-full border-4"
                                                       :class="{
                                                           'border-secondary-normal': optionState(@js($slug), i) === 'idle' || optionState(@js($slug), i) === 'dim',
-                                                          'border-primary-normal bg-primary-normal text-neutral-normal': optionState(@js($slug), i) === 'correct',
+                                                          'border-primary-normal-hover bg-primary-normal-hover text-neutral-normal': optionState(@js($slug), i) === 'correct',
                                                           'border-red-700 bg-red-700 text-neutral-normal': optionState(@js($slug), i) === 'wrong',
                                                       }" aria-hidden="true">
                                                     <svg x-show="optionState(@js($slug), i) === 'correct'" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -98,12 +99,12 @@
 
                                 <div x-show="quiz[@js($slug)].selected !== null" x-cloak class="mt-5">
                                     <p class="font-heading text-base leading-[1.2] font-bold"
-                                       :class="quiz[@js($slug)].selected === question(@js($slug)).answer ? 'text-primary-normal' : 'text-red-700'"
+                                       :class="quiz[@js($slug)].selected === question(@js($slug)).answer ? 'text-primary-normal-hover' : 'text-red-700'"
                                        x-text="quiz[@js($slug)].selected === question(@js($slug)).answer ? 'Benar!' : 'Kurang tepat.'"></p>
                                     <p class="mt-1 font-body text-sm leading-[1.4]" x-text="question(@js($slug)).explanation"></p>
-                                    <button type="button" @click="next(@js($slug))"
-                                            class="mt-4 inline-flex h-11 items-center gap-2 bg-primary-normal px-4 font-heading text-base font-medium text-neutral-normal hover:bg-primary-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">
-                                        <span x-text="quiz[@js($slug)].index + 1 < {{ count($topic['quiz']) }} ? 'Lanjut' : 'Lihat Skor'"></span>
+                                    <button type="button" id="quiz-next-{{ $slug }}" @click="next(@js($slug))"
+                                            class="mt-4 inline-flex h-11 items-center gap-2 bg-primary-normal-hover px-4 font-heading text-base font-medium text-neutral-normal hover:bg-primary-normal-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark">
+                                        <span x-text="quiz[@js($slug)].index + 1 < {{ count($topic['quiz']) }} ? 'Lanjut' : 'Lihat Skor'">Lanjut</span>
                                         <x-icon name="arrow-right" class="size-5" />
                                     </button>
                                 </div>
@@ -139,7 +140,7 @@
                 </div>
 
                 {{-- Contoh kode (Figma 77-287 s.d. 77-340) --}}
-                <div class="mt-8 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-9" data-editor>
+                <div class="focus-on-dark mt-8 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-9" data-editor>
                     <div class="flex h-16 items-center gap-3 bg-secondary-normal px-4 xl:h-20 xl:px-[18px]">
                         <span class="flex gap-[9px]" aria-hidden="true">
                             <span class="size-3 rounded-full bg-secondary-light-active xl:size-4"></span>
@@ -154,7 +155,7 @@
                                 Reset
                             </button>
                             <button type="button" @click="run(@js($slug))" :disabled="running"
-                                    class="inline-flex h-11 min-w-[99px] items-center justify-center gap-1.5 bg-primary-normal px-3 font-heading text-xl text-neutral-normal hover:bg-primary-normal-hover disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-normal xl:text-button">
+                                    class="inline-flex h-11 min-w-[99px] items-center justify-center gap-1.5 bg-primary-normal-hover px-3 font-heading text-xl text-neutral-normal hover:bg-primary-normal-active disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-normal xl:text-button">
                                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                                 <span x-text="running ? (status[@js($slug)] ? 'Jalan...' : 'Tunggu...') : 'Run'">Run</span>
                             </button>

@@ -25,7 +25,7 @@
                     @foreach ($element as $page => $url)
                         <li>
                             @if ($page == $paginator->currentPage())
-                                <span aria-current="page" class="{{ $box }} bg-[linear-gradient(-55.32deg,var(--color-accent-normal)_0%,var(--color-primary-normal)_100%)] text-neutral-normal">{{ $page }}</span>
+                                <span aria-current="page" class="{{ $box }} bg-[linear-gradient(-55.32deg,var(--color-accent-dark)_0%,var(--color-primary-dark)_100%)] text-neutral-normal">{{ $page }}</span>
                             @else
                                 <a href="{{ $url }}" class="{{ $link }}"><span class="sr-only">Halaman </span>{{ $page }}</a>
                             @endif

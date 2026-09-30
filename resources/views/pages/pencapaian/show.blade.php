@@ -33,7 +33,7 @@
 
                 <div class="flex flex-col gap-5 p-4 md:absolute md:inset-x-6 md:bottom-6 md:flex-row md:items-end md:justify-between md:p-0 xl:inset-x-10 xl:bottom-10">
                     <div class="flex min-w-0 flex-col items-start gap-3">
-                        <span class="inline-flex h-10 items-center bg-accent-normal px-5 font-heading text-lg font-bold text-neutral-normal xl:h-[49px] xl:px-6 xl:text-[24px]">{{ $work->category }}</span>
+                        <span class="inline-flex h-10 items-center bg-accent-normal px-5 font-heading text-lg font-bold text-secondary-normal xl:h-[49px] xl:px-6 xl:text-[24px]">{{ $work->category }}</span>
                         <h1 class="bg-secondary-normal px-5 py-4 font-heading text-2xl leading-[1.2] font-bold text-neutral-normal xl:px-6 xl:py-[25px] xl:text-[33px]">{{ $work->title }}</h1>
                     </div>
 

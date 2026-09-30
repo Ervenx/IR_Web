@@ -22,7 +22,7 @@
 
                 <div class="absolute inset-x-3 bottom-3 bg-neutral-normal p-3 xl:right-6 xl:bottom-6 xl:left-[15px]">
                     <p class="font-heading text-base font-medium leading-[1.2] text-secondary-normal xl:text-nav">{{ config('lab.name') }}</p>
-                    <p class="mt-2 font-body text-xs leading-[1.2] text-primary-normal xl:mt-3 xl:text-caption">
+                    <p class="mt-2 font-body text-xs leading-[1.2] text-primary-normal-hover xl:mt-3 xl:text-caption">
                         @foreach (config('lab.contact.address') as $line)
                             {{ $line }}@unless ($loop->last)<br>@endunless
                         @endforeach
@@ -75,7 +75,7 @@
                         @enderror
                     </div>
 
-                    <button type="submit" class="flex h-14 w-full items-center justify-center bg-primary-normal p-[18px] font-heading text-xl font-medium text-neutral-normal transition-colors hover:bg-primary-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark active:bg-primary-normal-active xl:h-[66px] xl:text-button">
+                    <button type="submit" class="flex h-14 w-full items-center justify-center bg-primary-normal-hover p-[18px] font-heading text-xl font-medium text-neutral-normal transition-colors hover:bg-primary-normal-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark active:bg-primary-normal-active xl:h-[66px] xl:text-button">
                         Kirim Pesan
                     </button>
                 </div>

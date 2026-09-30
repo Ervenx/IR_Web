@@ -20,7 +20,7 @@
             @foreach ($menu as $item)
                 @php($isActive = request()->routeIs($item['active']))
                 <a href="{{ route($item['route']) }}" @if ($isActive) aria-current="page" @endif
-                   class="flex items-center justify-center px-3 font-heading text-base font-medium sm:w-[101px] sm:px-2.5 sm:text-nav {{ $isActive ? 'bg-primary-normal text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
+                   class="flex items-center justify-center px-3 font-heading text-base font-medium sm:w-[101px] sm:px-2.5 sm:text-nav {{ $isActive ? 'bg-primary-normal-hover text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach

@@ -81,6 +81,9 @@ export function belajarPage(topics) {
             } else {
                 this.announcement = `Kurang tepat. Jawaban yang benar: ${question.options[question.answer]}. ${question.explanation}`;
             }
+
+            // Pilihan dinonaktifkan setelah dijawab, jadi fokus keyboard dipindah ke tombol Lanjut.
+            this.$nextTick(() => document.getElementById(`quiz-next-${slug}`)?.focus());
         },
 
         optionState(slug, option) {
@@ -100,13 +103,17 @@ export function belajarPage(topics) {
                 state.selected = null;
                 this.announcement = '';
             }
-            this.$nextTick(() => document.getElementById(`quiz-${slug}`)?.focus());
+            // Soal baru: fokus ke pilihan pertama; selesai: fokus ke kotak skor.
+            this.$nextTick(() => {
+                const box = document.getElementById(`quiz-${slug}`);
+                (state.finished ? box : box?.querySelector('fieldset button'))?.focus();
+            });
         },
 
         retry(slug) {
             this.quiz[slug] = { index: 0, selected: null, score: 0, finished: false };
             this.announcement = '';
-            this.$nextTick(() => document.getElementById(`quiz-${slug}`)?.focus());
+            this.$nextTick(() => document.querySelector(`#quiz-${slug} fieldset button`)?.focus());
         },
 
         // ---- Editor ----------------------------------------------------------

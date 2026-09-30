@@ -24,7 +24,7 @@
             @foreach ($menu as $item)
                 @php($isActive = request()->routeIs($item['active']))
                 <a href="{{ route($item['route']) }}" @if ($isActive) aria-current="page" @endif
-                   class="flex items-center justify-center p-2.5 font-heading text-nav font-medium {{ $item['width'] }} {{ $isActive ? 'bg-primary-normal text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
+                   class="flex items-center justify-center p-2.5 font-heading text-nav font-medium {{ $item['width'] }} {{ $isActive ? 'bg-primary-normal-hover text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
@@ -54,7 +54,7 @@
                 @php($isActive = request()->routeIs($item['active']))
                 <li>
                     <a href="{{ route($item['route']) }}" @if ($isActive) aria-current="page" @endif
-                       class="flex h-12 items-center px-4 font-heading text-lg font-medium {{ $isActive ? 'bg-primary-normal text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
+                       class="flex h-12 items-center px-4 font-heading text-lg font-medium {{ $isActive ? 'bg-primary-normal-hover text-neutral-normal' : 'text-secondary-normal hover:bg-primary-light-hover' }}">
                         {{ $item['label'] }}
                     </a>
                 </li>

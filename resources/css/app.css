@@ -103,6 +103,19 @@
     [x-cloak] {
         display: none !important;
     }
+
+    /*
+     * Cincin fokus keyboard default untuk semua elemen interaktif (utility focus-visible:* tetap menimpa).
+     * Di area berlatar gelap (class .focus-on-dark) warnanya tersier supaya tetap terlihat.
+     */
+    :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+        outline: 2px solid var(--color-primary-normal);
+        outline-offset: 2px;
+    }
+
+    :where(.focus-on-dark) :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+        outline-color: var(--color-tersier-normal);
+    }
 }
 
 /* Komponen form dashboard admin (Figma: 249-808, 429-1029). Utility setelahnya tetap bisa menimpa. */
@@ -120,7 +133,7 @@
     }
 
     .admin-btn-submit {
-        @apply flex h-[61px] w-full items-center justify-center gap-2.5 bg-accent-normal p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-accent-normal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-normal active:bg-accent-normal-active xl:text-button;
+        @apply flex h-[61px] w-full items-center justify-center gap-2.5 bg-accent-dark-hover p-2.5 font-heading text-xl text-neutral-normal transition-colors hover:bg-accent-dark-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-normal active:bg-accent-darker xl:text-button;
     }
 
     .admin-btn-outline {
@@ -147,7 +160,7 @@
     }
 
     .tok-keyword {
-        color: var(--color-primary-normal);
+        color: var(--color-primary-light-active);
     }
 
     .tok-builtin {

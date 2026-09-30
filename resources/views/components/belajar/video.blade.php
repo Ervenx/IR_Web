@@ -49,7 +49,7 @@
     </div>
 
     <div class="border border-accent-normal bg-neutral-normal p-5 xl:min-h-[170px] xl:p-9">
-        <h3 class="font-heading text-xl leading-[1.2] font-bold text-accent-normal xl:text-button">{{ $video['title'] }}</h3>
+        <h3 class="font-heading text-xl leading-[1.2] font-bold text-accent-dark xl:text-button">{{ $video['title'] }}</h3>
         <p class="mt-3 font-heading text-base leading-[1.2] font-medium xl:mt-5 xl:text-nav">{{ $video['description'] }}</p>
     </div>
 </div>

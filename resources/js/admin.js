@@ -65,3 +65,17 @@ export function photoInput(current = null) {
         },
     };
 }
+
+/**
+ * $moveFocus(container, step): pindahkan fokus ke elemen fokusable berikutnya (step 1) atau
+ * sebelumnya (step -1) di dalam container, berputar di ujung. Dipakai menu kartu dan dialog hapus.
+ */
+export function moveFocus(container, step) {
+    const items = [...container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea')]
+        .filter((el) => el.offsetParent !== null);
+    if (! items.length) return;
+
+    const index = items.indexOf(document.activeElement);
+    const next = index === -1 ? (step > 0 ? 0 : items.length - 1) : (index + step + items.length) % items.length;
+    items[next].focus();
+}

@@ -12,7 +12,7 @@
         @foreach ($tabs as $value => $label)
             @if ($sort === $value)
                 <a href="{{ route('pencapaian.index', ['sort' => $value]) }}" aria-current="page"
-                   class="{{ $base }} bg-[linear-gradient(-55.32deg,var(--color-accent-normal)_0%,var(--color-primary-normal)_100%)] text-neutral-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal">{{ $label }}</a>
+                   class="{{ $base }} bg-[linear-gradient(-55.32deg,var(--color-accent-dark)_0%,var(--color-primary-dark)_100%)] text-neutral-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal">{{ $label }}</a>
             @else
                 <a href="{{ route('pencapaian.index', ['sort' => $value]) }}"
                    class="{{ $base }} border border-accent-normal bg-neutral-normal text-secondary-normal hover:bg-accent-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-normal">{{ $label }}</a>
