@@ -13,7 +13,7 @@
                @change="pick($event.target.files)" @if ($required) required @endif
                @if ($invalid) aria-invalid="true" aria-describedby="photo-error" @endif>
 
-        <img x-show="preview" x-cloak :src="preview" alt="Preview foto" class="size-28 border border-accent-normal object-cover">
+        <img x-show="preview" x-cloak :src="preview" alt="Preview foto" width="112" height="112" class="size-28 border border-accent-normal object-cover">
 
         <span x-show="! preview" class="flex flex-col items-center gap-2.5 text-neutral-dark-active">
             <x-icon name="upload" />

@@ -21,7 +21,7 @@
                     <li x-data="{ menuOpen: false }" @if ($highlight) x-init="$el.scrollIntoView({ block: 'nearest', inline: 'center' })" @endif
                         :class="(menuOpen || {{ $highlight ? 'true' : 'false' }}) ? 'border-accent-normal' : 'border-neutral-dark'"
                         class="relative flex h-[436px] w-[285px] shrink-0 snap-start flex-col border-2 border-neutral-dark bg-neutral-normal">
-                        <img src="{{ $creator->photo_url }}" alt="Foto {{ $creator->name }}" loading="lazy"
+                        <img src="{{ $creator->photo_url }}" alt="Foto {{ $creator->name }}" width="570" height="570" loading="lazy"
                              class="h-[281px] w-full border-b-2 border-inherit object-cover">
                         <x-admin.card-menu :edit-url="route('admin.creators.edit', $creator)" :delete-url="route('admin.creators.destroy', $creator)" :name="$creator->name" />
                         <div class="px-6 pt-6">

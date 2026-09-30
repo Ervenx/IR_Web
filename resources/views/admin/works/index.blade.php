@@ -22,7 +22,7 @@
                         :class="(menuOpen || {{ $highlight ? 'true' : 'false' }}) ? 'border-accent-normal' : 'border-neutral-dark'"
                         class="relative flex h-[500px] w-[300px] shrink-0 snap-start flex-col border-2 border-neutral-dark bg-neutral-normal sm:w-[387px]">
                         <div class="relative h-[271px] shrink-0 border-b-2 border-inherit sm:h-[348px]">
-                            <img src="{{ $work->photo_url }}" alt="Foto {{ $work->title }}" loading="lazy" class="size-full object-cover">
+                            <img src="{{ $work->photo_url }}" alt="Foto {{ $work->title }}" width="774" height="700" loading="lazy" class="size-full object-cover">
                             <p class="absolute bottom-6 left-6 font-heading text-button leading-[1.2] font-medium" aria-label="Tahun {{ $work->year }}">
                                 @foreach ($work->year_lines as $line)
                                     <span class="block" aria-hidden="true">{{ $line }}</span>
