@@ -35,17 +35,18 @@ internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berja
 
 | | Butir | Lokasi | Status sekarang |
 | --- | --- | --- | --- |
-| [ ] | Label periode di kartu | `periode` | `25/26` sesuai desain, padahal judul dan panel tim menulis **2026/2027**. Pastikan mana yang benar |
+| [x] | Tahun ajaran | `periode`, `subtitle`, `tim.tahun_ajaran`, `meta.description` | Semua 2025/2026 (kartu `25/26`) |
 | [ ] | Ganti tiap tahun ajaran | `periode`, `tim.tahun_ajaran`, `subtitle`, `kepala`, `pengurus` | Foto di `public/images/struktur/<slug-nama>.webp` |
 
 ## Kontak, media sosial, dan tautan — `config/lab.php` dan `.env`
 
 | | Butir | Lokasi | Status sekarang |
 | --- | --- | --- | --- |
-| [ ] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | Lokal `contact@example.com`; contoh produksi memakai `labsimpel@itpln.ac.id` (dari footer), perlu dikonfirmasi |
-| [ ] | Akun SMTP pengirim email | `.env` `MAIL_*` | Lokal `MAIL_MAILER=log` (pesan hanya masuk log) |
-| [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | `https://example.com/login` |
-| [ ] | Instagram, LinkedIn, YouTube | `config/lab.php` `social.*` | `#` (tautan belum aktif) |
+| [x] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | `labsimpel@itpln.ac.id` (juga default di `config/lab.php`) |
+| [ ] | Akun SMTP pengirim email | `.env` `MAIL_*` | Host sudah disiapkan: Microsoft 365 (`smtp.office365.com:587`, lihat `.env.production.example`). Masih perlu **email + password akun pengirim** yang SMTP AUTH-nya diaktifkan admin IT kampus. Uji dengan `php artisan lab:test-mail` |
+| [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | Masih `https://example.com/login`; perlu URL dari teman |
+| [x] | Instagram, LinkedIn | `config/lab.php` `social.*` | Sudah diisi akun resmi |
+| [ ] | YouTube | `config/lab.php` `social` + `components/footer.blade.php` | Dihapus dari footer sampai akunnya ada |
 | [ ] | Titik peta Google Maps | `config/lab.php` `contact.maps_embed_url` | Pencarian teks "Institut Teknologi PLN, Duri Kosambi…"; ganti dengan URL embed resmi kalau titiknya kurang tepat |
 
 ## Data Pencapaian (lewat dashboard admin, bukan config)

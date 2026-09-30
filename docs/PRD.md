@@ -10,7 +10,7 @@ Website Lab Information Retrieval (Lab IR), Institut Teknologi PLN, adalah landi
 
 - Memberi mahasiswa dan calon asisten gambaran lengkap tentang Lab IR: visi misi, program, mata kuliah, tools, dan kontak.
 - Menyediakan modul belajar Teknik Pengumpulan Data (Web Scraping, Web Crawling, API) lewat video, quiz, dan kode yang bisa dijalankan.
-- Menampilkan struktur kepengurusan lab tahun ajaran 2026/2027.
+- Menampilkan struktur kepengurusan lab tahun ajaran 2025/2026.
 - Menampilkan pencapaian lab (Work dan Creator) yang bisa diperbarui admin tanpa menyentuh kode.
 
 **Di luar ruang lingkup versi ini**
@@ -106,8 +106,8 @@ Deskripsi program untuk panel detail di section Program Kami:
 
 **Struktur (`/struktur`)**
 
-1. Header (badge "Tim Laboratorium"): judul "Struktur Kepengurusan Lab" dan subjudul Tahun Ajaran 2026-2027.
-2. "Meet Our Team": kartu besar Kepala Lab (Dine Tiara Kusuma, S.T., M.Kom) dengan label periode 2026/2027.
+1. Header (badge "Tim Laboratorium"): judul "Struktur Kepengurusan Lab" dan subjudul Tahun Ajaran 2025-2026.
+2. "Meet Our Team": kartu besar Kepala Lab (Dine Tiara Kusuma, S.T., M.Kom) dengan label periode 2025/2026.
 3. Grid 3 kolom berisi 9 kartu pengurus (foto, label periode 25/26, jabatan, nama):
 
 | Baris | Kolom 1 | Kolom 2 | Kolom 3 |

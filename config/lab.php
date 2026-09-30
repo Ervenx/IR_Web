@@ -14,7 +14,7 @@ return [
 
     'contact' => [
         // Alamat tujuan pesan form Contact Us.
-        'mail_to' => env('CONTACT_MAIL_TO'),
+        'mail_to' => env('CONTACT_MAIL_TO', 'labsimpel@itpln.ac.id'),
 
         // Email yang ditampilkan di footer.
         'email' => 'labsimpel@itpln.ac.id',
@@ -35,11 +35,11 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
-    // Placeholder sampai link resmi tersedia.
+    // Tautan media sosial di footer. Tambahkan kunci baru di sini dan di components/footer.blade.php
+    // (mis. 'youtube') kalau akunnya sudah ada.
     'social' => [
-        'instagram' => '#',
-        'linkedin' => '#',
-        'youtube' => '#',
+        'instagram' => 'https://www.instagram.com/informationretrievallab_itpln/',
+        'linkedin' => 'https://www.linkedin.com/in/information-retrieval-laboratory-11483b424/',
     ],
 
 ];

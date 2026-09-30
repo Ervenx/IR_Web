@@ -129,6 +129,35 @@ Isi **salah satu**:
 
 Kalau keduanya `null`, halaman menampilkan "Video segera hadir".
 
+## Email (form Contact Us)
+
+Pesan dari form Contact Us dikirim ke `CONTACT_MAIL_TO` (`labsimpel@itpln.ac.id`), dengan Reply-To berisi
+alamat pengunjung. Secara lokal `MAIL_MAILER=log`, jadi pesan hanya ditulis ke `storage/logs/laravel.log`.
+
+Email itpln.ac.id memakai Microsoft 365, jadi SMTP produksi diisi seperti ini:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtp
+MAIL_HOST=smtp.office365.com
+MAIL_PORT=587
+MAIL_USERNAME=akun-pengirim@itpln.ac.id
+MAIL_PASSWORD=password-atau-app-password
+MAIL_FROM_ADDRESS="akun-pengirim@itpln.ac.id"
+```
+
+- Akun pengirim boleh `labsimpel@itpln.ac.id` sendiri atau akun khusus (mis. `noreply-lab-ir@...`).
+- Admin IT kampus harus mengaktifkan **Authenticated SMTP** untuk akun itu (di Microsoft 365 sering nonaktif
+  secara default). Kalau akunnya memakai MFA, buat **app password**.
+- `MAIL_FROM_ADDRESS` harus sama dengan `MAIL_USERNAME`, kecuali akun punya izin "Send As".
+
+Setelah mengisi `.env` (dan `php artisan config:cache` di produksi), uji dengan:
+
+```bash
+php artisan lab:test-mail                    # kirim ke CONTACT_MAIL_TO
+php artisan lab:test-mail alamat@contoh.id   # atau ke alamat lain
+```
+
 ## Build & deploy produksi
 
 1. Siapkan `.env` di server dari [.env.production.example](.env.production.example): `APP_ENV=production`,

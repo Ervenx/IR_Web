@@ -16,7 +16,7 @@ class StrukturTest extends TestCase
             ->assertSee('<title>Struktur · Laboratorium Information Retrieval</title>', false)
             ->assertSee('<meta name="description" content="'.e(config('struktur.meta.description')).'">', false)
             ->assertSee('Struktur Kepengurusan Lab')
-            ->assertSee('Tahun Ajaran 2026-2027')
+            ->assertSee('Tahun Ajaran 2025-2026')
             ->assertSee('Meet Our')
             ->getContent();
 

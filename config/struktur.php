@@ -9,22 +9,21 @@ return [
 
     'meta' => [
         'title' => 'Struktur',
-        'description' => 'Struktur kepengurusan Laboratorium Information Retrieval Institut Teknologi PLN tahun ajaran 2026/2027: kepala lab dan pengurus asisten.',
+        'description' => 'Struktur kepengurusan Laboratorium Information Retrieval Institut Teknologi PLN tahun ajaran 2025/2026: kepala lab dan pengurus asisten.',
     ],
 
     'badge' => 'Tim Laboratorium',
     'title' => 'Struktur Kepengurusan Lab',
-    'subtitle' => 'Berikut merupakan struktur kepengurusan Lab Information Retrieval Tahun Ajaran 2026-2027',
+    'subtitle' => 'Berikut merupakan struktur kepengurusan Lab Information Retrieval Tahun Ajaran 2025-2026',
 
     // Label periode di setiap kartu (ditulis dua baris: "25" / "26"). Ganti tiap tahun ajaran.
-    // Catatan: desain menulis 25/26 di kartu, tetapi judul dan panel "Meet Our Team" menulis 2026/2027.
     'periode' => '25/26',
 
     // Panel foto bersama di samping kartu Kepala Lab.
     'tim' => [
         'title' => 'Meet Our Team',
         'caption' => 'Information Retrieval',
-        'tahun_ajaran' => '2026/2027',
+        'tahun_ajaran' => '2025/2026',
         'photo' => 'images/struktur/tim-lab-ir.webp',
     ],
 

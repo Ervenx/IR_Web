@@ -20,7 +20,6 @@
         'Social Media' => [
             'Instagram' => config('lab.social.instagram'),
             'LinkedIn' => config('lab.social.linkedin'),
-            'Youtube' => config('lab.social.youtube'),
         ],
     ];
     $heading = 'font-heading text-lg font-bold leading-[1.2] text-neutral-normal xl:text-button';

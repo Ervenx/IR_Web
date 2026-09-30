@@ -40,4 +40,18 @@ class PublicLayoutTest extends TestCase
 
         $this->get('/')->assertSee('href="https://login.example.test"', false);
     }
+
+    public function test_footer_social_links_open_official_accounts(): void
+    {
+        $this->get('/')
+            ->assertSee('href="https://www.instagram.com/informationretrievallab_itpln/" class', false)
+            ->assertSee('href="https://www.linkedin.com/in/information-retrieval-laboratory-11483b424/" class', false)
+            ->assertSee('target="_blank" rel="noopener"', false)
+            ->assertDontSee('Youtube');
+    }
+
+    public function test_contact_messages_go_to_lab_email_by_default(): void
+    {
+        $this->assertSame('labsimpel@itpln.ac.id', config('lab.contact.mail_to'));
+    }
 }
