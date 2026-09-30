@@ -1,0 +1,56 @@
+# TODO Konten — Website Lab IR
+
+Daftar konten yang masih draf, placeholder, atau perlu dikonfirmasi. Semua ada di file config atau `.env`,
+jadi bisa diubah tanpa menyentuh tampilan. Setelah mengubah file config di server produksi, jalankan
+`php artisan config:cache` lagi.
+
+Centang (`[x]`) setiap butir yang sudah beres.
+
+## Belajar — `config/belajar.php`
+
+| | Butir | Lokasi | Status sekarang |
+| --- | --- | --- | --- |
+| [ ] | Video Web Scraping | `topics.web-scraping.video.mp4` atau `.youtube` | `null` → tampil "Video segera hadir" di atas thumbnail dari Figma |
+| [ ] | Video Web Crawling | `topics.web-crawling.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
+| [ ] | Video API | `topics.api.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
+| [ ] | Thumbnail Web Crawling & API | `topics.{web-crawling,api}.video.thumbnail` | `null`; isi path gambar 692×510 di `public/images/belajar/` |
+| [ ] | Judul & deskripsi video Web Crawling | `topics.web-crawling.video.title/description` | **DRAFT** (tidak ada di desain) |
+| [ ] | Judul & deskripsi video API | `topics.api.video.title/description` | **DRAFT** |
+| [ ] | 3 soal quiz Web Crawling | `topics.web-crawling.quiz` | **DRAFT** |
+| [ ] | 3 soal quiz API | `topics.api.quiz` | **DRAFT** |
+| [ ] | Soal 2 dan 3 Web Scraping | `topics.web-scraping.quiz[1..2]` | Ditulis sendiri (desain hanya memuat soal 1) |
+| [ ] | Contoh kode Web Crawling | `topics.web-crawling.code.source` | **DRAFT**, sudah diuji berjalan di Pyodide |
+| [ ] | Contoh kode API | `topics.api.code.source` | **DRAFT**, sudah diuji berjalan di Pyodide |
+
+Cara mengisi video dijelaskan di README bagian "Menambah video Belajar". Contoh kode tidak boleh mengakses
+internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berjalan di browser pengunjung.
+
+## Home — `config/home.php`
+
+| | Butir | Lokasi | Status sekarang |
+| --- | --- | --- | --- |
+| [ ] | Kalimat Misi 02 | `visi_misi.misi[1]` (ada komentar `TODO`) | Kalimat di desain terpotong ("... di bidang"); minta kalimat lengkap ke lab |
+
+## Struktur — `config/struktur.php`
+
+| | Butir | Lokasi | Status sekarang |
+| --- | --- | --- | --- |
+| [ ] | Label periode di kartu | `periode` | `25/26` sesuai desain, padahal judul dan panel tim menulis **2026/2027**. Pastikan mana yang benar |
+| [ ] | Ganti tiap tahun ajaran | `periode`, `tim.tahun_ajaran`, `subtitle`, `kepala`, `pengurus` | Foto di `public/images/struktur/<slug-nama>.webp` |
+
+## Kontak, media sosial, dan tautan — `config/lab.php` dan `.env`
+
+| | Butir | Lokasi | Status sekarang |
+| --- | --- | --- | --- |
+| [ ] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | Lokal `contact@example.com`; contoh produksi memakai `labsimpel@itpln.ac.id` (dari footer), perlu dikonfirmasi |
+| [ ] | Akun SMTP pengirim email | `.env` `MAIL_*` | Lokal `MAIL_MAILER=log` (pesan hanya masuk log) |
+| [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | `https://example.com/login` |
+| [ ] | Instagram, LinkedIn, YouTube | `config/lab.php` `social.*` | `#` (tautan belum aktif) |
+| [ ] | Titik peta Google Maps | `config/lab.php` `contact.maps_embed_url` | Pencarian teks "Institut Teknologi PLN, Duri Kosambi…"; ganti dengan URL embed resmi kalau titiknya kurang tepat |
+
+## Data Pencapaian (lewat dashboard admin, bukan config)
+
+| | Butir | Status sekarang |
+| --- | --- | --- |
+| [ ] | Data contoh dari `DemoSeeder` (5 creator, 4 work) | Hapus atau perbarui lewat `/admin` sebelum publikasi kalau bukan data asli |
+| [ ] | Work uji coba "id 5" di database lokal | Upload PNG 848 KB dari sesi QA; hapus lewat dashboard (upload baru otomatis dikonversi ke WebP) |

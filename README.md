@@ -1,66 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Lab Information Retrieval — Institut Teknologi PLN
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Landing page Laboratorium Information Retrieval (Lab IR) ITPLN. Isinya:
 
-## About Laravel
+- **Home**: visi misi, program, mata kuliah, dan tools praktikum.
+- **Belajar**: modul Web Scraping, Web Crawling, dan API berisi video, quiz 3 soal, serta editor Python yang
+  berjalan di browser (Pyodide).
+- **Struktur**: kepengurusan lab.
+- **Pencapaian**: daftar Work (karya) dan Creator, dengan halaman detail tiap Work.
+- **Dashboard admin** di `/admin` untuk mengelola Creator dan Work.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Dibangun dengan Laravel 12 (Blade), Tailwind CSS 4, dan Alpine.js. Spesifikasi lengkap ada di
+[docs/PRD.md](docs/PRD.md), dan konten yang belum final dicatat di [docs/TODO-KONTEN.md](docs/TODO-KONTEN.md).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Kebutuhan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Perangkat | Versi |
+| --- | --- |
+| PHP | 8.2 atau lebih baru (dikembangkan dengan 8.4), ekstensi `gd` (dengan WebP), `fileinfo`, `pdo_sqlite` / `pdo_mysql`, `mbstring`, `openssl` |
+| Composer | 2.x |
+| Node.js | 20 atau lebih baru (hanya untuk build aset; server produksi tidak butuh Node kalau `public/build` diunggah) |
+| Database | SQLite untuk lokal, MySQL 8 / MariaDB 10.6+ untuk produksi |
 
-## Learning Laravel
+## Instalasi lokal (Windows)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Cara termudah memasang PHP, Composer, dan Node di Windows adalah [Laravel Herd](https://herd.laravel.com/windows).
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+git clone <url-repo> ir_web
+cd ir_web
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env`, lalu:
 
-## Laravel Sponsors
+```bash
+php artisan storage:link        # sekali saja: membuat public/storage untuk foto upload
+php artisan migrate --seed      # membuat database/database.sqlite, akun admin, dan data contoh
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Jalankan dua terminal:
 
-### Premium Partners
+```bash
+php artisan serve --no-reload   # http://127.0.0.1:8000
+npm run dev                     # Vite + hot reload
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Catatan khusus Windows:
 
-## Contributing
+- **Selalu pakai `--no-reload`.** Tanpa opsi itu `php artisan serve` gagal dengan pesan
+  "Failed to listen on 127.0.0.1:8000 (reason: ?)", karena Laravel membuang variabel lingkungan `SystemRoot`.
+  Setelah mengubah `.env`, matikan lalu jalankan ulang server secara manual.
+- **`PHP_CLI_SERVER_WORKERS=1`** harus ada di `.env` (sudah ada di `.env.example`). Nilai lebih dari 1
+  membutuhkan `fork()` yang tidak tersedia di Windows.
+- `composer run dev` tidak bisa dipakai karena menjalankan `pail`, yang membutuhkan ekstensi `pcntl`.
+- `APP_URL` harus sama dengan alamat server (`http://127.0.0.1:8000`) supaya URL foto upload benar.
+- Kalau muncul "An Application Control policy has blocked this file" untuk DLL PHP, matikan
+  **Smart App Control** (Windows Security → App & browser control).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Menjalankan tes (memakai SQLite di memori, database lokal tidak tersentuh):
 
-## Code of Conduct
+```bash
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Akun admin
 
-## Security Vulnerabilities
+Admin tidak bisa mendaftar sendiri dan halaman login tidak ditautkan dari mana pun. Akun dibuat oleh
+`AdminSeeder` dari `.env`:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```dotenv
+ADMIN_EMAIL=admin@lab-ir.example
+ADMIN_PASSWORD=password-yang-kuat
+```
 
-## License
+```bash
+php artisan db:seed --class=AdminSeeder
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Perintah ini membuat akun baru, atau memperbarui password kalau email sudah ada. Jadi cara yang sama dipakai
+untuk mengganti password admin. Setelah itu buka `/admin/login`. Di produksi, hapus lagi `ADMIN_PASSWORD`
+dari `.env` setelah akun dibuat.
+
+## Mengganti konten
+
+Konten statis disimpan di file config, bukan di database. Ubah file-nya, simpan, lalu muat ulang halaman.
+Di produksi jalankan `php artisan config:cache` setelah mengubah config.
+
+| Halaman / bagian | File | Isi |
+| --- | --- | --- |
+| Home | `config/home.php` | Hero, visi & misi, program (termasuk path foto), mata kuliah, tools |
+| Belajar | `config/belajar.php` | Judul halaman, dan per topik: video, quiz, contoh kode |
+| Struktur | `config/struktur.php` | Periode, kepala lab, pengurus, foto tim |
+| Umum | `config/lab.php` | Nama lab, alamat & peta, email kontak, media sosial |
+| Nilai rahasia / per server | `.env` | `EXTERNAL_LOGIN_URL`, `CONTACT_MAIL_TO`, `MAIL_*`, `ADMIN_*` |
+
+Gambar statis ada di `public/images/` (`home/`, `struktur/`, `belajar/`). Untuk mengganti gambar, timpa file
+dengan nama yang sama, atau ubah path-nya di config. Pakai WebP bila bisa.
+
+Data **Pencapaian** (Creator dan Work) dikelola lewat dashboard `/admin`, bukan lewat config. Foto yang diupload
+otomatis diperkecil (sisi terpanjang 1200 px) dan disimpan sebagai WebP. Template latar foto bisa diunduh dari
+form tambah Creator/Work.
+
+## Menambah video Belajar
+
+Di `config/belajar.php`, setiap topik punya blok `video`:
+
+```php
+'video' => [
+    'title' => 'Dasar-Dasar Web Scraping dengan Python',
+    'description' => 'Mengenal struktur HTML, ...',
+    'thumbnail' => 'images/belajar/thumbnail-web-scraping.webp', // 692×510, boleh null
+    'mp4' => null,
+    'youtube' => null,
+],
+```
+
+Isi **salah satu**:
+
+- **File MP4 sendiri**: simpan di `public/videos/`, misalnya `public/videos/web-scraping.mp4`, lalu isi
+  `'mp4' => 'videos/web-scraping.mp4'`. Thumbnail dipakai sebagai poster. Kompres videonya (H.264, 720p sudah
+  cukup), karena file ini diunduh langsung dari server lab.
+- **YouTube**: isi hanya ID videonya, misalnya `'youtube' => 'dQw4w9WgXcQ'` untuk
+  `https://www.youtube.com/watch?v=dQw4w9WgXcQ`. Pemutar (youtube-nocookie) baru dimuat setelah pengunjung
+  menekan tombol play.
+
+Kalau keduanya `null`, halaman menampilkan "Video segera hadir".
+
+## Build & deploy produksi
+
+1. Siapkan `.env` di server dari [.env.production.example](.env.production.example): `APP_ENV=production`,
+   `APP_DEBUG=false`, `APP_URL` sesuai domain, database MySQL, SMTP, dan `SESSION_SECURE_COOKIE=true`
+   (hanya kalau situs memakai HTTPS).
+2. Jalankan:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build            # atau build di komputer lokal lalu unggah folder public/build
+php artisan key:generate           # hanya saat pemasangan pertama (APP_KEY masih kosong)
+php artisan migrate --force
+php artisan db:seed --class=AdminSeeder --force   # pemasangan pertama; tambahkan DemoSeeder hanya kalau butuh data contoh
+php artisan storage:link
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+Setiap kali memperbarui kode di server: `git pull`, `composer install --no-dev --optimize-autoloader`,
+`npm run build` (atau unggah `public/build`), `php artisan migrate --force`, lalu `php artisan optimize`
+(menjalankan ulang config/route/view cache sekaligus).
+
+Folder `storage/` dan `bootstrap/cache/` harus bisa ditulis oleh web server.
+
+### Catatan shared hosting (cPanel dan sejenisnya)
+
+Document root **harus** mengarah ke folder `public/`, bukan ke root project. Kalau panel hosting mengizinkan,
+ubah document root domain ke `.../ir_web/public`. Kalau tidak bisa:
+
+1. Unggah seluruh project ke folder di luar `public_html`, misalnya `~/ir_web`.
+2. Salin **isi** `ir_web/public/` ke `public_html/`.
+3. Edit `public_html/index.php`: ganti setiap `__DIR__.'/../` menjadi `__DIR__.'/../ir_web/` (ada tiga:
+   `storage/framework/maintenance.php`, `vendor/autoload.php`, `bootstrap/app.php`). Lalu tambahkan satu baris
+   supaya Laravel tahu folder publiknya sekarang `public_html`:
+
+   ```php
+   $app = require_once __DIR__.'/../ir_web/bootstrap/app.php';
+   $app->usePublicPath(__DIR__);   // tambahkan baris ini
+   $app->handleRequest(Request::capture());
+   ```
+
+4. Buat link foto upload di `public_html` lewat Terminal cPanel (bukan `php artisan storage:link`, yang membuat
+   link di `ir_web/public`): `ln -s ~/ir_web/storage/app/public ~/public_html/storage`.
+5. Build aset (`npm run build`) di komputer lokal, lalu unggah `public/build` ke `public_html/build`, karena
+   shared hosting biasanya tidak menyediakan Node.
+6. `robots.txt` dan `sitemap.xml` dibuat oleh Laravel, jadi jangan menaruh file `robots.txt` statis di
+   `public_html`.
+
+Jangan pernah membuat root project bisa diakses dari web: file `.env` berisi password database dan SMTP.
+
+## Keamanan
+
+- Semua form memakai CSRF dan validasi server; upload hanya jpg/png/webp maks. 2 MB.
+- Login admin dibatasi 5 percobaan per menit, form kontak 3 kiriman per menit per IP.
+- Middleware `SecurityHeaders` mengirim `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
+  `Permissions-Policy`, CSP minimal, dan HSTS (hanya lewat HTTPS). CSP sengaja tidak membatasi sumber script,
+  karena Pyodide (jsDelivr + WebAssembly), Google Maps, YouTube, dan Google Fonts perlu dimuat dari luar.
+- `robots.txt` melarang `/admin`, dan semua halaman admin memakai `noindex`.

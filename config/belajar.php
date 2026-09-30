@@ -42,6 +42,7 @@ return [
                     'answer' => 1,
                     'explanation' => 'BeautifulSoup mengubah HTML menjadi pohon objek yang mudah ditelusuri. Requests hanya mengambil halaman, sedangkan NumPy dipakai untuk komputasi numerik.',
                 ],
+                // DRAFT: perlu dicek (soal 2 dan 3 belum ada di desain)
                 [
                     'question' => 'Method BeautifulSoup mana yang mengambil satu elemen pertama yang cocok dengan selector CSS?',
                     'options' => ['select()', 'select_one()', 'find_all()'],

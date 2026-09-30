@@ -10,6 +10,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
 - Tahap 5 (Pencapaian) selesai: `/pencapaian` (sort work/creator, filter `?creator={slug}`), detail `/pencapaian/{slug}`.
+- Tahap 9 (Perapian) selesai: SEO/OG, favicon, robots/sitemap, halaman error, header keamanan, kontras AA, keyboard, upload WebP, README, `docs/TODO-KONTEN.md`. Semua tahap PRD selesai.
 
 ## Halaman Home (tahap 6 selesai)
 
@@ -71,7 +72,11 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Spacing antar section di desktop: 160px (contoh: `main` pb 80 + contact pt 80).
 - Gambar statis di `resources/images`, dipanggil `Vite::asset('resources/images/...')` (sudah di-glob di `app.js`).
 - Warna error form: `red-700`/`red-50` bawaan Tailwind (design system belum punya warna error).
-- Gradasi footer `#3E94AF → #1D5069` diambil dari render Figma (bukan token).
+- Gradasi footer: Figma `#3E94AF → #1D5069`, awalnya digelapkan ke `primary-normal-hover` supaya teks putih lolos AA.
+- `<head>` bersama: `partials/head-common` (meta dasar, favicon, font). Layout publik juga menulis canonical + Open Graph; section opsional `canonical`, `og_image`, `og_type`, `robots` (kalau `robots` diisi, canonical tidak ditulis).
+- Halaman error: `errors/404` memakai layout publik (`Route::fallback` di akhir `routes/web.php` supaya sesi/CSRF aktif), `errors/{419,429,500,503}` memakai `errors/minimal-lab` (CSS inline, tanpa Vite/DB).
+- `robots.txt` & `sitemap.xml` dari `SeoController` (jangan buat `public/robots.txt`). Favicon/manifest/OG default di `public/` (dibuat dari logo Figma 77-38).
+- Header keamanan: middleware global `SecurityHeaders` (CSP minimal, jangan tambah `script-src`: mematahkan Pyodide/Maps/YouTube/Fonts).
 
 ## Form kontak
 
@@ -181,6 +186,9 @@ Build produksi: `npm run build`. Tes: `php artisan test`.
 ## Konvensi
 
 - Bahasa UI: Indonesia (kecuali label yang di desain berbahasa Inggris, mis. "Add New +", "Sort By", "Contact Us").
-- Aksesibilitas: alt pada gambar, label di setiap field, bisa dipakai dengan keyboard, fokus terlihat.
+- Aksesibilitas: alt pada gambar, label di setiap field, bisa dipakai dengan keyboard, fokus terlihat. Cincin fokus default ada di `app.css` (`.focus-on-dark` untuk latar gelap). `tests/Feature/AccessibilityTest.php` memeriksa satu h1, urutan heading, landmark, skip link, alt, dan label.
+- Kontras WCAG AA: teks putih di atas `primary-normal`/`accent-normal` tidak lolos. Pakai `primary-normal-hover` (hover `primary-normal-active`) dan `accent-dark-hover` untuk latar tombol; teks `accent` di atas putih pakai `accent-dark`; teks kecil `primary` pakai `primary-normal-hover`; label di atas `accent-normal` pakai teks `secondary-normal`.
+- Upload foto admin: `AppSupportImageOptimizer` (GD) memperkecil ke 1200 px dan menyimpan WebP; fallback ke file asli.
+- Jangan tambah `@source` ke `storage/framework/views` di `app.css` (hasil build jadi bergantung pada cache view).
 - Gambar `loading="lazy"`; upload hanya jpg/png/webp maks. 2 MB; validasi server untuk semua form.
 - Setiap halaman punya `<title>` dan meta description sendiri.
