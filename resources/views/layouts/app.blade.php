@@ -5,24 +5,40 @@
     - @section('description', '...')  meta description
     - @section('content')             isi halaman
     - @section('plain_background')    opsional, matikan latar grid
+    - @section('canonical', url)      opsional, default URL tanpa query string
+    - @section('og_image', url)       opsional, default public/images/og-default.jpg
+    - @section('og_type', 'article')  opsional, default website
+    - @section('robots', '...')       opsional, mis. "noindex" (halaman error)
 --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('partials.head-common')
     @php
         // Isi @section inline sudah di-escape oleh Blade, jadi aman dicetak mentah.
         $pageTitle = View::hasSection('full_title')
             ? View::getSection('full_title')
             : (View::hasSection('title') ? View::getSection('title').' · ' : '').e(config('lab.name'));
+        $pageDescription = View::hasSection('description')
+            ? View::getSection('description')
+            : e('Laboratorium Information Retrieval, Institut Teknologi PLN.');
     @endphp
     <title>{!! $pageTitle !!}</title>
-    <meta name="description" content="@yield('description', 'Laboratorium Information Retrieval, Institut Teknologi PLN.')">
+    <meta name="description" content="{!! $pageDescription !!}">
+    @if (View::hasSection('robots'))
+        <meta name="robots" content="@yield('robots')">
+    @else
+        <link rel="canonical" href="@yield('canonical', url()->current())">
+    @endif
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta property="og:site_name" content="{{ config('lab.name') }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="{!! $pageTitle !!}">
+    <meta property="og:description" content="{!! $pageDescription !!}">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:image" content="@yield('og_image', asset('images/og-default.jpg'))">
+    <meta name="twitter:card" content="summary_large_image">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -33,7 +49,7 @@
 
     <x-navbar />
 
-    <main id="konten" class="@unless (View::hasSection('plain_background')) bg-lab-grid @endunless pb-12 xl:pb-20">
+    <main id="konten" tabindex="-1" class="outline-none @unless (View::hasSection('plain_background')) bg-lab-grid @endunless pb-12 xl:pb-20">
         @yield('content')
     </main>
 

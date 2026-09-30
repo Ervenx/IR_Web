@@ -5,18 +5,17 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('partials.head-common')
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title') · Admin Lab IR</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-neutral-normal text-secondary-normal antialiased">
+    <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-neutral-normal focus:px-4 focus:py-2 focus:font-heading focus:text-secondary-normal focus:outline-2 focus:outline-primary-normal">
+        Lewati ke konten
+    </a>
+
     @unless (View::hasSection('guest'))
         <x-admin.navbar />
     @endunless
@@ -33,7 +32,7 @@
         </div>
     @endif
 
-    <main class="min-h-[calc(100vh-72px)] bg-lab-grid pt-10 pb-16 xl:min-h-[calc(100vh-100px)] xl:pt-20 xl:pb-20">
+    <main id="konten" tabindex="-1" class="outline-none min-h-[calc(100vh-72px)] bg-lab-grid pt-10 pb-16 xl:min-h-[calc(100vh-100px)] xl:pt-20 xl:pb-20">
         @yield('content')
     </main>
 </body>

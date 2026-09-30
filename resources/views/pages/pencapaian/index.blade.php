@@ -1,11 +1,28 @@
 {{-- /pencapaian: sort Work (Figma 122-370), sort Creator (202-60), dan filter karya per creator. --}}
 @extends('layouts.app')
 
+@php
+    // Judul & canonical unik per varian: tab, filter creator, dan nomor halaman.
+    $paginator = $sort === 'creator' ? $creators : $works;
+    $page = $paginator->currentPage();
+    $pageSuffix = $page > 1 ? " (Halaman {$page})" : '';
+    $canonicalQuery = array_filter([
+        'creator' => $creator?->slug,
+        'sort' => $sort === 'creator' ? 'creator' : null,
+        'page' => $page > 1 ? $page : null,
+    ]);
+@endphp
+
+@section('canonical', route('pencapaian.index', $canonicalQuery))
+
 @if ($creator)
-    @section('full_title', "Karya {$creator->name} — Lab IR")
+    @section('full_title', "Karya {$creator->name}{$pageSuffix} — Lab IR")
     @section('description', "Karya {$creator->name} ({$creator->status_label}) di Laboratorium Information Retrieval, Institut Teknologi PLN.")
+@elseif ($sort === 'creator')
+    @section('title', "Creator Pencapaian{$pageSuffix}")
+    @section('description', 'Para creator di balik pencapaian Laboratorium Information Retrieval ITPLN: asisten lab aktif dan alumni beserta jumlah karyanya.')
 @else
-    @section('title', 'Pencapaian')
+    @section('title', "Pencapaian{$pageSuffix}")
     @section('description', 'Pencapaian Laboratorium Information Retrieval ITPLN: publikasi dan perlombaan dari tim asisten lab, serta para creator di baliknya.')
 @endif
 

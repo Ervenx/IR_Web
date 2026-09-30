@@ -3,6 +3,9 @@
 
 @section('title', $work->title)
 @section('description', \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish($work->description), 155))
+@section('og_type', 'article')
+{{-- Placeholder SVG tidak didukung Open Graph, jadi pakai gambar default. --}}
+@section('og_image', str_ends_with($work->photo_url, '.svg') ? asset('images/og-default.jpg') : $work->photo_url)
 
 @section('content')
     <div class="mx-auto w-full max-w-[1200px] px-4 pt-12 sm:px-6 xl:px-0 xl:pt-20">

@@ -5,9 +5,9 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\WorkController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PencapaianController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
 
-// Sementara: halaman placeholder. Isi tiap halaman dibuat di tahapnya masing-masing.
 Route::view('/', 'pages.home')->name('home');
 Route::view('/belajar', 'pages.belajar')->name('belajar');
 Route::view('/struktur', 'pages.struktur')->name('struktur');
@@ -18,6 +18,9 @@ Route::get('/pencapaian/{work}', [PencapaianController::class, 'show'])->name('p
 Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('kontak.store');
+
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Admin: tidak ditautkan dari halaman publik.
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -35,3 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('works', WorkController::class)->except('show')->scoped(['work' => 'id']);
     });
 });
+
+// URL tanpa rute tetap lewat middleware web (sesi, CSRF), supaya halaman 404 berlayout publik
+// bisa memakai form Contact Us.
+Route::fallback(fn () => abort(404));

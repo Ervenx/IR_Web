@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Satu-satunya area login adalah admin.
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.creators.index'));
+
+        // Global (bukan grup web) supaya halaman 404 untuk URL tanpa rute juga mendapat header.
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
