@@ -141,7 +141,8 @@
 
                 {{-- Contoh kode (Figma 77-287 s.d. 77-340) --}}
                 <div class="focus-on-dark mt-8 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-9" data-editor>
-                    <div class="flex h-16 items-center gap-3 bg-secondary-normal px-4 xl:h-20 xl:px-[18px]">
+                    {{-- Di layar sempit tombol turun ke baris kedua supaya nama file tidak terpotong. --}}
+                    <div class="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-3 bg-secondary-normal px-4 py-3 sm:flex-nowrap sm:py-0 xl:h-20 xl:px-[18px]">
                         <span class="flex gap-[9px]" aria-hidden="true">
                             <span class="size-3 rounded-full bg-secondary-light-active xl:size-4"></span>
                             <span class="size-3 rounded-full bg-secondary-light-active xl:size-4"></span>

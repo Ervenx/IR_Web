@@ -23,9 +23,9 @@
             </a>
         </div>
     @else
-        <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:gap-[15px] xl:mt-8">
+        <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:gap-[15px] md:flex-col xl:mt-8 xl:flex-row">
             <img src="{{ $url }}" alt="Template latar foto {{ strtolower($subject) }}" loading="lazy"
-                 class="aspect-[285/178] w-full shrink-0 border-2 border-secondary-normal object-cover sm:w-[285px]">
+                 class="aspect-[285/178] w-full shrink-0 border-2 border-secondary-normal object-cover sm:w-[285px] md:w-full xl:w-[285px]">
             <div class="flex flex-col justify-between gap-4">
                 <p class="font-heading text-base leading-[1.2] font-medium xl:text-[18.96px]">{{ $note }}</p>
                 <a href="{{ $url }}" download class="admin-btn-dark w-[183px]">
