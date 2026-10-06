@@ -81,7 +81,7 @@ Empat halaman publik memakai navbar, section Lokasi & Contact Us, dan footer yan
 1. Hero: badge "Information Retrieval Laboratory", judul "Computer Laboratory At Institut Teknologi PLN", deskripsi singkat, tombol "Contact Us" (scroll ke kontak) dan "See Our Programs" (scroll ke program), dengan gambar latar. Acuan final adalah frame Landing Page (Home); frame Hero Section Option #1 dan #2 adalah alternatif.
 2. Visi & Misi (badge "Arah Lab"): kartu Visi berisi satu paragraf, kartu Misi berisi 5 poin bernomor 01 sampai 05 dengan garis pemisah.
 3. Program Kami (badge "Program Laboratorium"): daftar 5 program (01 Praktikum, 02 Maintenance, 03 Workshop, 04 Open Recruitment, 05 Quick Tutor) dengan ikon panah; deskripsi tiap program ada di tabel di bawah daftar ini. Program yang dipilih tampil di panel detail berisi deskripsi, foto, dan indikator titik untuk beberapa foto. Praktikum menjadi program aktif default.
-4. Mata Kuliah yang Diampu (badge "Mata Kuliah"): 8 kartu berisi ikon, nama, dan deskripsi singkat, yaitu Data Warehouse, Pengantar Kecerdasan Buatan, Pengantar Big Data, Rekayasa Perangkat Lunak, Teknologi Blockchain, Business Intelligence, Simulasi Pemodelan, dan Pemrograman Mobile.
+4. Mata Kuliah Praktikum Di Lab Information Retrieval (badge "Mata Kuliah"): 8 kartu berisi ikon, nama, dan deskripsi singkat, yaitu Data Warehouse, Pengantar Kecerdasan Buatan, Pengantar Big Data, Rekayasa Perangkat Lunak, Teknologi Blockchain, Business Intelligence, Simulasi Pemodelan, dan Pemrograman Mobile.
 5. Software & Tools yang Digunakan (badge "Tech Stack Praktikum"): kartu tools (XAMPP, Google Colab, VS Code, Android Studio, Tableau, Draw.io), masing-masing dengan tag mata kuliah yang memakainya.
 6. Lokasi & Contact Us, lalu Footer.
 

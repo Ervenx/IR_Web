@@ -41,10 +41,11 @@
                 <div class="absolute inset-0 bg-[linear-gradient(135deg,var(--color-secondary-normal),var(--color-primary-dark))]" aria-hidden="true"></div>
             @endif
             <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
-            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-neutral-normal">
+            {{-- Play di tengah (seperti desain), label di bawah supaya judul pada thumbnail tidak tertutup. --}}
+            <div class="absolute inset-0 flex items-center justify-center text-neutral-normal">
                 <svg class="size-12 opacity-80 sm:size-[70px]" viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5833 8.75L55.4167 35L14.5833 61.25V8.75Z"/></svg>
-                <p class="rounded-[5px] bg-secondary-normal/80 px-4 py-2 font-heading text-lg font-medium xl:text-nav">Video segera hadir</p>
             </div>
+            <p class="absolute inset-x-0 bottom-4 mx-auto w-fit rounded-[5px] bg-secondary-normal/90 px-4 py-2 font-heading text-base font-medium text-neutral-normal sm:bottom-6 xl:text-nav">Video segera hadir</p>
         @endif
     </div>
 

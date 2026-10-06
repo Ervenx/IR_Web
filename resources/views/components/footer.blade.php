@@ -13,6 +13,7 @@
             'Web Scraping' => route('belajar').'#web-scraping',
             'Web Crawling' => route('belajar').'#web-crawling',
             'Integrasi API' => route('belajar').'#api',
+            'Data Ingestion' => route('belajar').'#data-ingestion',
         ],
         'Kontak' => [
             config('lab.contact.email') => 'mailto:'.config('lab.contact.email'),

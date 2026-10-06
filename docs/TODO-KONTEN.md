@@ -13,7 +13,10 @@ Centang (`[x]`) setiap butir yang sudah beres.
 | [ ] | Video Web Scraping | `topics.web-scraping.video.mp4` atau `.youtube` | `null` → tampil "Video segera hadir" di atas thumbnail dari Figma |
 | [ ] | Video Web Crawling | `topics.web-crawling.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
 | [ ] | Video API | `topics.api.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
-| [ ] | Thumbnail Web Crawling & API | `topics.{web-crawling,api}.video.thumbnail` | `null`; isi path gambar 692×510 di `public/images/belajar/` |
+| [x] | Thumbnail keempat topik | `topics.*.video.thumbnail` | Dari Figma (711-337/338/344/350), `public/images/belajar/thumbnail-*.webp` |
+| [ ] | Video Data Ingestion | `topics.data-ingestion.video.mp4` / `.youtube` | `null` → "Video segera hadir" |
+| [ ] | Judul & deskripsi video Data Ingestion | `topics.data-ingestion.video.title/description` | **DRAFT** |
+| [ ] | Penjelasan dashboard Sebaran Analisis | `dashboard.description` | **DRAFT**, ditulis dari angka di gambar dashboard (Figma 712-357) |
 | [ ] | Judul & deskripsi video Web Crawling | `topics.web-crawling.video.title/description` | **DRAFT** (tidak ada di desain) |
 | [ ] | Judul & deskripsi video API | `topics.api.video.title/description` | **DRAFT** |
 | [ ] | 3 soal quiz Web Crawling | `topics.web-crawling.quiz` | **DRAFT** |

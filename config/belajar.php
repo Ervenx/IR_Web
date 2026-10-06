@@ -2,6 +2,7 @@
 
 /*
  * Konten halaman Belajar (Figma node 77-236). Tiap topik: video, quiz (3 soal x 3 pilihan), dan kode contoh.
+ * quiz dan code boleh null untuk topik yang hanya berisi video (mis. Data Ingestion).
  *
  * video.mp4     : path MP4 relatif ke public/ (mis. 'videos/web-scraping.mp4'), atau null
  * video.youtube : ID video YouTube (mis. 'dQw4w9WgXcQ'), atau null. Kalau keduanya null -> "Video segera hadir".
@@ -15,12 +16,12 @@ return [
 
     'meta' => [
         'title' => 'Belajar',
-        'description' => 'Belajar teknik pengumpulan data: Web Scraping, Web Crawling, dan API lewat video, latihan singkat, dan kode Python yang bisa dijalankan langsung di browser.',
+        'description' => 'Belajar teknik pengumpulan data: Web Scraping, Web Crawling, API, dan Data Ingestion lewat video, latihan singkat, dan kode Python yang bisa dijalankan langsung di browser.',
     ],
 
     'badge' => 'Belajar Data Section',
     'title' => 'Belajar Teknik Pengumpulan Data',
-    'subtitle' => 'Pelajari Web Scraping, Web Crawling, dan integrasi API langsung lewat video, contoh kode yang bisa dijalankan, dan latihan singkat.',
+    'subtitle' => 'Pelajari Web Scraping, Web Crawling, integrasi API, dan Data Ingestion langsung lewat video, contoh kode yang bisa dijalankan, dan latihan singkat.',
 
     'topics' => [
 
@@ -95,7 +96,7 @@ PY,
                 // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
                 'title' => 'Dasar-Dasar Web Crawling dengan Python',
                 'description' => 'Memahami cara crawler menjelajahi halaman lewat link, menyusun antrean URL, dan menghindari kunjungan ganda.',
-                'thumbnail' => null,
+                'thumbnail' => 'images/belajar/thumbnail-web-crawling.webp',
                 'mp4' => null,
                 'youtube' => null,
             ],
@@ -185,7 +186,7 @@ PY,
                 // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
                 'title' => 'Mengambil Data dari API dengan Python',
                 'description' => 'Mengenal alur request–response, status code, format JSON, dan pagination saat mengambil data dari API.',
-                'thumbnail' => null,
+                'thumbnail' => 'images/belajar/thumbnail-api.webp',
                 'mp4' => null,
                 'youtube' => null,
             ],
@@ -253,6 +254,37 @@ PY,
             ],
         ],
 
+        // Topik video saja: quiz dan code null -> panel Latihan Singkat dan editor tidak ditampilkan.
+        'data-ingestion' => [
+            'label' => 'Data Ingestion',
+            'icon' => 'database-import',
+            'video' => [
+                // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
+                'title' => 'Dasar-Dasar Data Ingestion',
+                'description' => 'Mengenal proses memindahkan data dari berbagai sumber (API, file, sensor IoT, dan basis data) ke penyimpanan terpusat, baik secara batch maupun streaming.',
+                'thumbnail' => 'images/belajar/thumbnail-data-ingestion.webp',
+                'mp4' => null,
+                'youtube' => null,
+            ],
+            'quiz' => null,
+            'code' => null,
+        ],
+
+    ],
+
+    // Ditampilkan di bawah editor kode (atau di bawah video untuk topik tanpa kode) di setiap topik.
+    'dashboard' => [
+        'title' => 'Sebaran Analisis Metode Pengolahan Data Sistem Energi (2020–2026)',
+        'image' => 'images/belajar/sebaran-analisis-energi.webp',
+        'width' => 1307,
+        'height' => 722,
+        'alt' => 'Dashboard analisis metode pengolahan data sistem energi 2020–2026: grafik total publikasi per kategori pengumpulan data, per jenis energi, dan per tahun, serta tabel daftar paper.',
+        // DRAFT: perlu dicek (penjelasan ditulis dari isi dashboard)
+        'description' => [
+            'Dashboard ini merangkum 330 publikasi ilmiah periode 2020–2026 tentang cara data sistem energi dikumpulkan dan diolah. Sebagian besar berasal dari ScienceDirect (190 paper), disusul IEEE Xplore (74) dan IEEE Access (65).',
+            'Data Ingestion menjadi kategori pengumpulan data yang paling banyak dipakai (38 publikasi), disusul Sensor IoT Acquisition (29) dan Web Scraping (26); API dan Web Crawling juga muncul di banyak penelitian. Grafik per tahun menunjukkan jumlah publikasi memuncak pada 2024–2025, dengan Energi Listrik dan Energi Surya sebagai jenis energi yang paling sering diteliti.',
+            'Tabel di bagian bawah memuat judul paper, sumber jurnal, kategori, jenis energi, ringkasan implementasi, tahun, dan DOI, sehingga bisa dipakai sebagai titik awal mencari referensi.',
+        ],
     ],
 
 ];

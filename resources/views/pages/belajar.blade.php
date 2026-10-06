@@ -5,9 +5,9 @@
     $b = config('belajar');
     $jsTopics = collect($b['topics'])->map(fn ($t, $slug) => [
         'slug' => $slug,
-        'filename' => $t['code']['filename'],
-        'source' => $t['code']['source'],
-        'quiz' => $t['quiz'],
+        'filename' => $t['code']['filename'] ?? null,
+        'source' => $t['code']['source'] ?? '',
+        'quiz' => $t['quiz'] ?? [],
     ])->values();
 @endphp
 
@@ -51,9 +51,11 @@
             <section id="panel-{{ $slug }}" role="tabpanel" aria-labelledby="tab-{{ $slug }}" tabindex="-1"
                      x-show="active === @js($slug)" @unless ($loop->first) x-cloak @endunless class="mt-8 xl:mt-10">
                 <h2 class="sr-only">{{ $topic['label'] }}</h2>
-                <div class="grid gap-5 lg:grid-cols-[692fr_488fr]">
+                {{-- Topik tanpa quiz (mis. Data Ingestion): video saja, di tengah. --}}
+                <div @class(['grid gap-5', 'lg:grid-cols-[692fr_488fr]' => $topic['quiz'], 'mx-auto max-w-[820px]' => ! $topic['quiz']])>
                     <x-belajar.video :video="$topic['video']" :slug="$slug" />
 
+                    @if ($topic['quiz'])
                     {{-- Latihan Singkat (Figma 77-266 s.d. 77-286) --}}
                     <div id="quiz-{{ $slug }}" tabindex="-1" class="flex flex-col border border-accent-normal bg-neutral-normal p-5 outline-none xl:p-9">
                         <div class="flex items-center gap-4 xl:gap-6">
@@ -137,8 +139,10 @@
                             </div>
                         </template>
                     </div>
+                    @endif
                 </div>
 
+                @if ($topic['code'])
                 {{-- Contoh kode (Figma 77-287 s.d. 77-340) --}}
                 <div class="focus-on-dark mt-8 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-9" data-editor>
                     {{-- Di layar sempit tombol turun ke baris kedua supaya nama file tidak terpotong. --}}
@@ -197,6 +201,9 @@
                         </div>
                     </div>
                 </div>
+                @endif
+
+                <x-belajar.dashboard :dashboard="$b['dashboard']" />
             </section>
         @endforeach
     </div>

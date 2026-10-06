@@ -77,7 +77,7 @@ return [
 
     'mata_kuliah' => [
         'badge' => 'Mata Kuliah',
-        'title' => 'Mata Kuliah yang Diampu',
+        'title' => 'Mata Kuliah Praktikum Di Lab Information Retrieval',
         'description' => 'Terdapat beberapa mata kuliah yang diampu oleh lab kami, berikut mata kuliah nya',
         // Urutan & warna kotak ikon mengikuti grid desain (kiri-kanan, atas-bawah).
         'items' => [

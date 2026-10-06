@@ -17,7 +17,7 @@ class BelajarTest extends TestCase
         return collect(array_keys($topics))->mapWithKeys(fn ($slug) => [$slug => [$slug]])->all();
     }
 
-    public function test_page_renders_with_belajar_menu_active_and_three_tabs(): void
+    public function test_page_renders_with_belajar_menu_active_and_all_tabs(): void
     {
         $html = $this->get('/belajar')
             ->assertOk()
@@ -31,7 +31,7 @@ class BelajarTest extends TestCase
         preg_match_all('/aria-current="page"[^>]*>\s*([^<]+?)\s*</', $header, $matches);
         $this->assertSame(['Belajar', 'Belajar'], $matches[1]);
 
-        foreach (['web-scraping' => 'Web Scraping', 'web-crawling' => 'Web Crawling', 'api' => 'API'] as $slug => $label) {
+        foreach (['web-scraping' => 'Web Scraping', 'web-crawling' => 'Web Crawling', 'api' => 'API', 'data-ingestion' => 'Data Ingestion'] as $slug => $label) {
             $this->assertStringContainsString('id="'.$slug.'"', $html, "Anchor #{$slug} untuk tautan footer");
             $this->assertStringContainsString('id="tab-'.$slug.'"', $html);
             $this->assertStringContainsString('id="panel-'.$slug.'"', $html);
@@ -45,7 +45,8 @@ class BelajarTest extends TestCase
         $this->get('/')
             ->assertSee('href="'.route('belajar').'#web-scraping"', false)
             ->assertSee('href="'.route('belajar').'#web-crawling"', false)
-            ->assertSee('href="'.route('belajar').'#api"', false);
+            ->assertSee('href="'.route('belajar').'#api"', false)
+            ->assertSee('href="'.route('belajar').'#data-ingestion"', false);
     }
 
     #[DataProvider('topics')]
@@ -58,6 +59,13 @@ class BelajarTest extends TestCase
         $this->assertNotEmpty($topic['video']['description']);
         $this->assertArrayHasKey('mp4', $topic['video']);
         $this->assertArrayHasKey('youtube', $topic['video']);
+
+        // Quiz dan kode boleh null (topik video saja); kalau ada, strukturnya harus lengkap.
+        if ($topic['quiz'] === null) {
+            $this->assertNull($topic['code'], "{$slug}: topik tanpa quiz juga tanpa kode");
+
+            return;
+        }
 
         $this->assertCount(3, $topic['quiz'], "{$slug}: harus tepat 3 soal");
         foreach ($topic['quiz'] as $i => $question) {
@@ -75,7 +83,7 @@ class BelajarTest extends TestCase
     #[DataProvider('topics')]
     public function test_sample_code_does_not_access_the_internet(string $slug): void
     {
-        $source = config("belajar.topics.{$slug}.code.source");
+        $source = config("belajar.topics.{$slug}.code.source") ?? '';
 
         foreach (['requests', 'urllib', 'pyfetch', 'http.client', 'socket'] as $forbidden) {
             $this->assertStringNotContainsString($forbidden, $source, "{$slug}: kode contoh memakai {$forbidden}");
@@ -90,7 +98,7 @@ class BelajarTest extends TestCase
 
         $html = $this->get('/belajar')->getContent();
 
-        $this->assertSame(3, substr_count($html, 'Video segera hadir'));
+        $this->assertSame(count(config('belajar.topics')), substr_count($html, 'Video segera hadir'));
         $this->assertStringNotContainsString('<video', $html);
         $this->assertStringNotContainsString('youtube-nocookie', $html);
     }
@@ -108,14 +116,14 @@ class BelajarTest extends TestCase
         $this->assertStringContainsString(asset('videos/web-scraping.mp4'), $html);
         // iframe YouTube hanya disiapkan di <template>, baru dipasang setelah tombol play diklik.
         $this->assertMatchesRegularExpression('/<template x-if="playing">\s*<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc123XYZ_-/', $html);
-        $this->assertSame(1, substr_count($html, 'Video segera hadir'));
+        $this->assertSame(count(config('belajar.topics')) - 2, substr_count($html, 'Video segera hadir'));
     }
 
     public function test_sample_code_and_quiz_are_passed_to_the_page(): void
     {
         $response = $this->get('/belajar');
 
-        foreach (config('belajar.topics') as $slug => $topic) {
+        foreach (array_filter(config('belajar.topics'), fn ($topic) => $topic['code']) as $slug => $topic) {
             $response->assertSee($topic['code']['filename'])
                 ->assertSee('id="editor-'.$slug.'"', false);
         }
@@ -131,5 +139,34 @@ class BelajarTest extends TestCase
                 $this->assertFileExists(public_path($topic['video']['thumbnail']));
             }
         }
+    }
+
+    public function test_video_only_topic_has_no_quiz_or_editor(): void
+    {
+        $html = $this->get('/belajar')->assertOk()->getContent();
+        $panel = substr($html, strpos($html, 'id="panel-data-ingestion"'));
+        $panel = substr($panel, 0, strpos($panel, '</section>'));
+
+        $this->assertStringContainsString(config('belajar.topics.data-ingestion.video.title'), $panel);
+        $this->assertStringNotContainsString('Latihan Singkat', $panel);
+        $this->assertStringNotContainsString('id="quiz-data-ingestion"', $panel);
+        $this->assertStringNotContainsString('id="editor-data-ingestion"', $panel);
+    }
+
+    public function test_dashboard_is_shown_under_every_topic(): void
+    {
+        $dashboard = config('belajar.dashboard');
+        $html = $this->get('/belajar')->assertOk()->getContent();
+
+        $this->assertSame(count(config('belajar.topics')), substr_count($html, e($dashboard['title'])));
+        $this->assertStringContainsString('src="'.asset($dashboard['image']).'"', $html);
+        $this->assertFileExists(public_path($dashboard['image']));
+        foreach ($dashboard['description'] as $paragraph) {
+            $this->assertStringContainsString(e($paragraph), $html);
+        }
+
+        // Di topik dengan kode, dashboard berada setelah panel Output.
+        $panel = substr($html, strpos($html, 'id="panel-web-scraping"'));
+        $this->assertGreaterThan(strpos($panel, 'role="log"'), strpos($panel, e($dashboard['title'])));
     }
 }
