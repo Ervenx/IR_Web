@@ -14,7 +14,7 @@ Centang (`[x]`) setiap butir yang sudah beres.
 | [ ] | Video Web Crawling | `topics.web-crawling.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
 | [ ] | Video API | `topics.api.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
 | [x] | Thumbnail keempat topik | `topics.*.video.thumbnail` | Dari Figma (711-337/338/344/350), `public/images/belajar/thumbnail-*.webp` |
-| [ ] | Video Data Ingestion | `topics.data-ingestion.video.mp4` / `.youtube` | `null` → "Video segera hadir" |
+| [x] | Video Data Ingestion | `topics.data-ingestion.video.mp4` | `public/videos/data-ingestion.mp4` (H.264 1080p, 33 detik, 29 MB, faststart) |
 | [ ] | Judul & deskripsi video Data Ingestion | `topics.data-ingestion.video.title/description` | **DRAFT** |
 | [ ] | Penjelasan dashboard Sebaran Analisis | `dashboard.description` | **DRAFT**, ditulis dari angka di gambar dashboard (Figma 712-357) |
 | [ ] | Judul & deskripsi video Web Crawling | `topics.web-crawling.video.title/description` | **DRAFT** (tidak ada di desain) |

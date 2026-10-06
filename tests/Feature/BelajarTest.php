@@ -116,7 +116,8 @@ class BelajarTest extends TestCase
         $this->assertStringContainsString(asset('videos/web-scraping.mp4'), $html);
         // iframe YouTube hanya disiapkan di <template>, baru dipasang setelah tombol play diklik.
         $this->assertMatchesRegularExpression('/<template x-if="playing">\s*<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc123XYZ_-/', $html);
-        $this->assertSame(count(config('belajar.topics')) - 2, substr_count($html, 'Video segera hadir'));
+        $withoutVideo = array_filter(config('belajar.topics'), fn ($topic) => ! $topic['video']['mp4'] && ! $topic['video']['youtube']);
+        $this->assertSame(count($withoutVideo), substr_count($html, 'Video segera hadir'));
     }
 
     public function test_sample_code_and_quiz_are_passed_to_the_page(): void
@@ -179,5 +180,22 @@ class BelajarTest extends TestCase
         foreach ($withCode as $slug) {
             $this->assertStringContainsString("@click=\"copy('{$slug}')\"", $html);
         }
+    }
+
+    public function test_data_ingestion_video_file_is_served_as_mp4(): void
+    {
+        $video = config('belajar.topics.data-ingestion.video');
+
+        $this->assertNotNull($video['mp4']);
+        $this->assertFileExists(public_path($video['mp4']));
+
+        // Indeks MP4 (moov) harus di depan data (mdat) supaya video bisa mulai diputar sebelum terunduh penuh.
+        $head = file_get_contents(public_path($video['mp4']), false, null, 0, 4096);
+        $moov = strpos($head, 'moov');
+        $this->assertNotFalse($moov, 'MP4 belum faststart: box moov tidak ada di awal file');
+        $this->assertLessThan(strpos($head, 'mdat') ?: PHP_INT_MAX, $moov);
+
+        $this->get('/belajar')->assertSee('<source src="'.asset($video['mp4']).'" type="video/mp4">', false)
+            ->assertSee('poster="'.asset($video['thumbnail']).'"', false);
     }
 }

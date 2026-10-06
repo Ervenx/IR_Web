@@ -123,6 +123,11 @@ Isi **salah satu**:
 - **File MP4 sendiri**: simpan di `public/videos/`, misalnya `public/videos/web-scraping.mp4`, lalu isi
   `'mp4' => 'videos/web-scraping.mp4'`. Thumbnail dipakai sebagai poster. Kompres videonya (H.264, 720p sudah
   cukup), karena file ini diunduh langsung dari server lab.
+  - Pakai codec **H.264 + AAC** (bukan HEVC/H.265, yang tidak bisa diputar di Firefox).
+  - Pastikan **faststart** (indeks `moov` di awal file), supaya video bisa mulai diputar sebelum terunduh penuh.
+    Dengan ffmpeg: `ffmpeg -i asli.mp4 -c copy -movflags +faststart public/videos/nama.mp4`.
+  - Server lokal `php artisan serve` tidak mendukung permintaan Range, jadi video bisa diputar tetapi **tidak bisa
+    digeser (seek)** saat pengembangan. Di Apache/Nginx produksi seek berjalan normal.
 - **YouTube**: isi hanya ID videonya, misalnya `'youtube' => 'dQw4w9WgXcQ'` untuk
   `https://www.youtube.com/watch?v=dQw4w9WgXcQ`. Pemutar (youtube-nocookie) baru dimuat setelah pengunjung
   menekan tombol play.
