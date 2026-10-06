@@ -22,6 +22,8 @@ export function belajarPage(topics) {
         status: each(() => ''),
         running: false,
         releaseTab: false,
+        copied: null,
+        copiedTimer: null,
 
         init() {
             this.syncFromHash();
@@ -159,6 +161,28 @@ export function belajarPage(topics) {
             this.code[slug] = bySlug[slug].source;
             this.output[slug] = [];
             this.status[slug] = '';
+        },
+
+        // Salin isi editor (termasuk perubahan pengunjung). Clipboard API hanya ada di HTTPS/localhost,
+        // jadi ada cadangan lewat textarea + execCommand untuk situs HTTP biasa.
+        async copy(slug) {
+            const text = this.code[slug];
+            let ok = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            } catch {
+                const area = document.getElementById(`editor-${slug}`);
+                const { selectionStart, selectionEnd } = area;
+                area.select();
+                ok = document.execCommand('copy');
+                area.setSelectionRange(selectionStart, selectionEnd);
+            }
+
+            this.copied = ok ? slug : null;
+            this.announcement = ok ? 'Kode disalin ke clipboard.' : 'Gagal menyalin kode. Pilih teks lalu tekan Ctrl+C.';
+            clearTimeout(this.copiedTimer);
+            this.copiedTimer = setTimeout(() => { this.copied = null; }, 2000);
         },
 
         // ---- Run -------------------------------------------------------------

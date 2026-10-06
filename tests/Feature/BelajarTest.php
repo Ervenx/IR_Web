@@ -169,4 +169,15 @@ class BelajarTest extends TestCase
         $panel = substr($html, strpos($html, 'id="panel-web-scraping"'));
         $this->assertGreaterThan(strpos($panel, 'role="log"'), strpos($panel, e($dashboard['title'])));
     }
+
+    public function test_every_editor_has_a_copy_button(): void
+    {
+        $html = $this->get('/belajar')->assertOk()->getContent();
+        $withCode = array_keys(array_filter(config('belajar.topics'), fn ($topic) => $topic['code']));
+
+        $this->assertSame(count($withCode), substr_count($html, 'aria-label="Salin kode"'));
+        foreach ($withCode as $slug) {
+            $this->assertStringContainsString("@click=\"copy('{$slug}')\"", $html);
+        }
+    }
 }

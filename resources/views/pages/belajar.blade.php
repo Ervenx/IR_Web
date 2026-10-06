@@ -155,6 +155,13 @@
                         <label for="editor-{{ $slug }}" class="min-w-0 truncate font-heading text-base font-medium text-secondary-light-active xl:ml-4 xl:text-nav">{{ $topic['code']['filename'] }}</label>
 
                         <div class="ml-auto flex shrink-0 items-center gap-2">
+                            <button type="button" @click="copy(@js($slug))"
+                                    :aria-label="copied === @js($slug) ? 'Kode tersalin' : 'Salin kode'" aria-label="Salin kode"
+                                    :title="copied === @js($slug) ? 'Tersalin' : 'Salin kode'" title="Salin kode"
+                                    class="inline-flex size-11 items-center justify-center border border-secondary-light-active text-secondary-light-active hover:bg-secondary-dark focus-visible:outline-2 focus-visible:outline-accent-normal">
+                                <x-icon name="copy" class="size-5" x-show="copied !== {{ Js::from($slug) }}" />
+                                <x-icon name="check" class="size-5 text-accent-normal" x-show="copied === {{ Js::from($slug) }}" x-cloak />
+                            </button>
                             <button type="button" @click="reset(@js($slug))" :disabled="running"
                                     class="inline-flex h-11 items-center gap-1.5 border border-secondary-light-active px-3 font-heading text-base text-secondary-light-active hover:bg-secondary-dark disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent-normal">
                                 Reset
