@@ -24,6 +24,8 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Konten di `config/struktur.php` (header, `periode` label kartu, panel `tim`, `kepala`, 9 `pengurus` urut baris desain). View `pages/struktur.blade.php`, kartu `x-struktur.card` (variant `kepala`/`pengurus`).
 - Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Hover/fokus (kartu `tabindex=0`): bingkai foto naik keluar dari map. Jangan beri `overflow-hidden` pada kartu (memotong pop-up dan membuat Chromium mengabaikan clip-path pada backdrop blur). Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
 - Grid pengurus 1 kolom < 640px, 2 kolom sm, 3 kolom lg.
+- `staff` (judul "Our New Staff" + 8 `members`, kartu yang sama dengan pengurus, `position`/`tagline` "Staff") tampil di bawah pengurus: flex-wrap rata tengah, 1/2/3/4 kolom (sm/lg/xl). Foto dari grup ALE…DAVID di bawah frame Struktur, disusun dengan skrip yang sama seperti foto pengurus.
+- Teks label jabatan putih di atas `accent-normal` sesuai Figma atas permintaan user (pengecualian AA, kontras 2,3:1).
 
 ## Halaman Belajar (tahap 8 selesai)
 
@@ -189,7 +191,7 @@ Build produksi: `npm run build`. Tes: `php artisan test`.
 
 - Bahasa UI: Indonesia (kecuali label yang di desain berbahasa Inggris, mis. "Add New +", "Sort By", "Contact Us").
 - Aksesibilitas: alt pada gambar, label di setiap field, bisa dipakai dengan keyboard, fokus terlihat. Cincin fokus default ada di `app.css` (`.focus-on-dark` untuk latar gelap). `tests/Feature/AccessibilityTest.php` memeriksa satu h1, urutan heading, landmark, skip link, alt, dan label.
-- Kontras WCAG AA: teks putih di atas `primary-normal`/`accent-normal` tidak lolos. Pakai `primary-normal-hover` (hover `primary-normal-active`) dan `accent-dark-hover` untuk latar tombol; teks `accent` di atas putih pakai `accent-dark`; teks kecil `primary` pakai `primary-normal-hover`; label di atas `accent-normal` pakai teks `secondary-normal`.
+- Kontras WCAG AA: teks putih di atas `primary-normal`/`accent-normal` tidak lolos. Pakai `primary-normal-hover` (hover `primary-normal-active`) dan `accent-dark-hover` untuk latar tombol; teks `accent` di atas putih pakai `accent-dark`; teks kecil `primary` pakai `primary-normal-hover`; label di atas `accent-normal` pakai teks `secondary-normal` (kecuali label jabatan kartu Struktur: putih atas permintaan user).
 - Upload foto admin: `AppSupportImageOptimizer` (GD) memperkecil ke 1200 px dan menyimpan WebP; fallback ke file asli.
 - Jangan tambah `@source` ke `storage/framework/views` di `app.css` (hasil build jadi bergantung pada cache view).
 - Gambar `loading="lazy"`; upload hanya jpg/png/webp maks. 2 MB; validasi server untuk semua form.

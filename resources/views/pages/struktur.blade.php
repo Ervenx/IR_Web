@@ -48,5 +48,17 @@
                 @endforeach
             </ul>
         </section>
+
+        {{-- Staff baru: 4 per baris di desktop (seperti susunan di Figma), baris terakhir rata tengah di layar lebih kecil. --}}
+        <section aria-labelledby="staff-judul" class="mt-16 xl:mt-24">
+            <h2 id="staff-judul" class="text-center font-heading text-[28px] leading-[1.2] font-bold text-primary-normal md:text-[36px] xl:text-judul">{{ $s['staff']['title'] }}</h2>
+            <ul class="mt-8 flex flex-wrap justify-center gap-5 xl:mt-10">
+                @foreach ($s['staff']['members'] as $person)
+                    <li class="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]">
+                        <x-struktur.card :person="$person" :periode="$s['periode']" />
+                    </li>
+                @endforeach
+            </ul>
+        </section>
     </div>
 @endsection
