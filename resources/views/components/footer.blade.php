@@ -35,7 +35,7 @@
             Laboratorium Information Retrieval, Institut Teknologi PLN
         </p>
 
-        <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 xl:mt-20 xl:grid-cols-[508fr_509fr_183fr] xl:gap-0">
+        <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 xl:mt-20 xl:grid-cols-[508fr_420fr_272fr] xl:gap-0">
             <nav aria-label="Navigasi footer">
                 <h2 class="{{ $heading }}">Navigasi</h2>
                 <ul class="mt-4 space-y-3 xl:mt-6 xl:space-y-6">
@@ -45,15 +45,25 @@
                 </ul>
             </nav>
 
-            <div class="space-y-8 xl:space-y-6">
-                <nav aria-label="Belajar">
-                    <h2 class="{{ $heading }}">Belajar</h2>
+            <nav aria-label="Belajar">
+                <h2 class="{{ $heading }}">Belajar</h2>
+                <ul class="mt-4 space-y-3 xl:mt-6 xl:space-y-6">
+                    @foreach ($columns['Belajar'] as $label => $url)
+                        <li><a href="{{ $url }}" class="{{ $link }}">{{ $label }}</a></li>
+                    @endforeach
+                </ul>
+            </nav>
+
+            {{-- Kontak dipindah ke bawah Social Media (permintaan user; di Figma berada di bawah Belajar). --}}
+            <div class="space-y-8 xl:space-y-12">
+                <div>
+                    <h2 class="{{ $heading }}">Social Media</h2>
                     <ul class="mt-4 space-y-3 xl:mt-6 xl:space-y-6">
-                        @foreach ($columns['Belajar'] as $label => $url)
-                            <li><a href="{{ $url }}" class="{{ $link }}">{{ $label }}</a></li>
+                        @foreach ($columns['Social Media'] as $label => $url)
+                            <li><a href="{{ $url }}" class="{{ $link }}" @if ($url !== '#') target="_blank" rel="noopener" @endif>{{ $label }}</a></li>
                         @endforeach
                     </ul>
-                </nav>
+                </div>
                 <div>
                     <h2 class="{{ $heading }}">Kontak</h2>
                     <ul class="mt-4 xl:mt-6">
@@ -63,15 +73,6 @@
                         @endforeach
                     </ul>
                 </div>
-            </div>
-
-            <div>
-                <h2 class="{{ $heading }}">Social Media</h2>
-                <ul class="mt-4 space-y-3 xl:mt-6 xl:space-y-6">
-                    @foreach ($columns['Social Media'] as $label => $url)
-                        <li><a href="{{ $url }}" class="{{ $link }}" @if ($url !== '#') target="_blank" rel="noopener" @endif>{{ $label }}</a></li>
-                    @endforeach
-                </ul>
             </div>
         </div>
 
