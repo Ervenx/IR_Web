@@ -64,6 +64,9 @@
                             </span>
                             <h3 class="font-heading text-xl leading-[1.2] font-medium xl:text-button">Latihan Singkat</h3>
                         </div>
+                        @if ($topic['quiz_intro'] ?? null)
+                            <p class="mt-4 font-body text-sm leading-[1.5] text-neutral-darker xl:mt-5">{{ $topic['quiz_intro'] }}</p>
+                        @endif
 
                         {{-- Soal --}}
                         <template x-if="! quiz[@js($slug)].finished">
@@ -143,8 +146,16 @@
                 </div>
 
                 @if ($topic['code'])
+                {{-- Judul & petunjuk praktik di atas editor (apa yang harus dilakukan pengunjung). --}}
+                <div class="mt-10 xl:mt-14">
+                    <x-section-badge>Coba Langsung</x-section-badge>
+                    <h3 class="mt-3 font-heading text-xl leading-[1.2] font-bold text-secondary-normal xl:mt-4 xl:text-button">{{ $topic['code']['tagline'] }}</h3>
+                    <p class="mt-2 max-w-[900px] font-heading text-base leading-[1.4] xl:mt-3 xl:text-nav">{{ $topic['code']['intro'] }}</p>
+                    <p class="mt-2 font-body text-sm leading-[1.5] text-neutral-darker">Kode berjalan langsung di browser. Run menjalankan kode, Reset mengembalikan kode awal, dan ikon salin menyalin kode ke clipboard.</p>
+                </div>
+
                 {{-- Contoh kode (Figma 77-287 s.d. 77-340) --}}
-                <div class="focus-on-dark mt-8 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-9" data-editor>
+                <div class="focus-on-dark mt-5 overflow-hidden bg-secondary-normal-active text-neutral-normal xl:mt-6" data-editor>
                     {{-- Di layar sempit tombol turun ke baris kedua supaya nama file tidak terpotong. --}}
                     <div class="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-3 bg-secondary-normal px-4 py-3 sm:flex-nowrap sm:py-0 xl:h-20 xl:px-[18px]">
                         <span class="flex gap-[9px]" aria-hidden="true">

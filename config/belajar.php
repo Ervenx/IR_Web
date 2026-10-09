@@ -7,6 +7,7 @@
  * video.mp4     : path MP4 relatif ke public/ (mis. 'videos/web-scraping.mp4'), atau null
  * video.youtube : ID video YouTube (mis. 'dQw4w9WgXcQ'), atau null. Kalau keduanya null -> "Video segera hadir".
  * quiz.answer   : indeks pilihan yang benar (0-2).
+ * quiz_intro    : ringkasan materi yang diujikan; code.tagline + code.intro: judul & petunjuk di atas editor.
  *
  * Kode contoh dijalankan Pyodide di browser, jadi TIDAK boleh mengakses internet
  * (tanpa requests/urllib/pyfetch): data halaman/respons ditulis langsung di kode.
@@ -35,6 +36,8 @@ return [
                 'mp4' => null,
                 'youtube' => null,
             ],
+            // Ringkasan materi yang diujikan, tampil di bawah judul "Latihan Singkat".
+            'quiz_intro' => 'Tiga soal tentang dasar Web Scraping: library untuk mem-parsing HTML, cara memilih elemen dengan selector BeautifulSoup, dan etika scraping lewat robots.txt.',
             'quiz' => [
                 [
                     // Soal dari Figma. Pilihan "Request" diperbaiki menjadi nama library "Requests".
@@ -59,6 +62,9 @@ return [
             ],
             'code' => [
                 'filename' => 'scraping_contoh.py',
+                // Judul & petunjuk di atas editor (apa yang harus dilakukan pengunjung).
+                'tagline' => 'Praktik: Mengambil Judul Buku dari HTML',
+                'intro' => 'Kode ini mem-parsing potongan HTML daftar buku dengan BeautifulSoup lalu mencetak judulnya. Tekan Run untuk melihat hasilnya, lalu coba ganti selector .judul menjadi .harga untuk mengambil harga buku.',
                 'source' => <<<'PY'
 # Contoh sederhana — target: halaman latihan internal IR Lab
 # Python di browser tidak bisa membuka halaman dari internet,
@@ -101,6 +107,8 @@ PY,
                 'youtube' => null,
             ],
             // DRAFT: perlu dicek (soal belum ada di desain)
+            // Ringkasan materi yang diujikan, tampil di bawah judul "Latihan Singkat".
+            'quiz_intro' => 'Tiga soal tentang dasar Web Crawling: bedanya dengan web scraping, antrean URL pada crawler BFS, dan alasan crawler mencatat halaman yang sudah dikunjungi.',
             'quiz' => [
                 [
                     'question' => 'Apa perbedaan utama web crawling dengan web scraping?',
@@ -131,6 +139,9 @@ PY,
             ],
             'code' => [
                 'filename' => 'crawling_contoh.py',
+                // Judul & petunjuk di atas editor (apa yang harus dilakukan pengunjung).
+                'tagline' => 'Praktik: Menjelajah Situs dengan Crawler BFS',
+                'intro' => 'Crawler ini mengunjungi halaman mulai dari "/", mengikuti setiap link, dan melewati halaman yang sudah pernah dibuka. Tekan Run, lalu coba tambahkan halaman baru ke dictionary situs dan lihat apakah crawler menemukannya.',
                 // DRAFT: perlu dicek (kode belum ada di desain)
                 'source' => <<<'PY'
 # Contoh crawler BFS sederhana tanpa internet:
@@ -191,6 +202,8 @@ PY,
                 'youtube' => null,
             ],
             // DRAFT: perlu dicek (soal belum ada di desain)
+            // Ringkasan materi yang diujikan, tampil di bawah judul "Latihan Singkat".
+            'quiz_intro' => 'Tiga soal tentang dasar API: format data JSON, arti status code HTTP, dan cara mengubah JSON menjadi dictionary di Python.',
             'quiz' => [
                 [
                     'question' => 'Format data yang paling umum dipakai dalam respons REST API adalah...',
@@ -213,6 +226,9 @@ PY,
             ],
             'code' => [
                 'filename' => 'api_contoh.py',
+                // Judul & petunjuk di atas editor (apa yang harus dilakukan pengunjung).
+                'tagline' => 'Praktik: Mengolah Respons JSON dari API',
+                'intro' => 'Kode ini membaca respons API berformat JSON, mengecek status code, lalu menampilkan data mahasiswa beserta rata-rata nilainya. Tekan Run, lalu coba ubah "status" menjadi 404 atau tambahkan data mahasiswa baru.',
                 // DRAFT: perlu dicek (kode belum ada di desain)
                 'source' => <<<'PY'
 # Contoh mengolah respons API tanpa internet:

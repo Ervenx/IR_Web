@@ -107,6 +107,7 @@ class BelajarTest extends TestCase
     {
         config([
             'belajar.topics.web-scraping.video.mp4' => 'videos/web-scraping.mp4',
+            'belajar.topics.api.video.mp4' => null,
             'belajar.topics.api.video.youtube' => 'abc123XYZ_-',
         ]);
 
@@ -182,20 +183,42 @@ class BelajarTest extends TestCase
         }
     }
 
-    public function test_data_ingestion_video_file_is_served_as_mp4(): void
+    #[DataProvider('topics')]
+    public function test_mp4_video_files_exist_and_are_faststart(string $slug): void
     {
-        $video = config('belajar.topics.data-ingestion.video');
+        $video = config("belajar.topics.{$slug}.video");
+        if (! $video['mp4']) {
+            $this->markTestSkipped("{$slug}: belum ada video MP4");
+        }
 
-        $this->assertNotNull($video['mp4']);
         $this->assertFileExists(public_path($video['mp4']));
 
         // Indeks MP4 (moov) harus di depan data (mdat) supaya video bisa mulai diputar sebelum terunduh penuh.
         $head = file_get_contents(public_path($video['mp4']), false, null, 0, 4096);
         $moov = strpos($head, 'moov');
-        $this->assertNotFalse($moov, 'MP4 belum faststart: box moov tidak ada di awal file');
+        $this->assertNotFalse($moov, "{$slug}: MP4 belum faststart, box moov tidak ada di awal file");
         $this->assertLessThan(strpos($head, 'mdat') ?: PHP_INT_MAX, $moov);
 
         $this->get('/belajar')->assertSee('<source src="'.asset($video['mp4']).'" type="video/mp4">', false)
             ->assertSee('poster="'.asset($video['thumbnail']).'"', false);
+    }
+
+    public function test_quiz_and_editor_explain_what_to_do(): void
+    {
+        $html = $this->get('/belajar')->assertOk()->getContent();
+
+        foreach (array_filter(config('belajar.topics'), fn ($topic) => $topic['code']) as $slug => $topic) {
+            $panel = substr($html, strpos($html, 'id="panel-'.$slug.'"'));
+            $panel = substr($panel, 0, strpos($panel, '</section>'));
+
+            $this->assertNotEmpty($topic['quiz_intro'], "{$slug}: ringkasan materi quiz kosong");
+            $this->assertStringContainsString(e($topic['quiz_intro']), $panel);
+
+            // Judul & petunjuk tampil sebelum editor.
+            foreach (['tagline', 'intro'] as $key) {
+                $this->assertNotEmpty($topic['code'][$key], "{$slug}: code.{$key} kosong");
+                $this->assertLessThan(strpos($panel, 'data-editor'), strpos($panel, e($topic['code'][$key])), "{$slug}: code.{$key} harus di atas editor");
+            }
+        }
     }
 }

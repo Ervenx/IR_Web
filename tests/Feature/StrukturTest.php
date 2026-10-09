@@ -64,7 +64,7 @@ class StrukturTest extends TestCase
     public function test_all_photos_referenced_by_config_exist(): void
     {
         $photos = collect(config('struktur.pengurus'))->pluck('photo')
-            ->merge(collect(config('struktur.staff.members'))->pluck('photo'))
+            ->merge(collect(config('struktur.new_members.members'))->pluck('photo'))
             ->push(config('struktur.kepala.photo'), config('struktur.tim.photo'));
 
         $this->assertCount(19, $photos->unique());
@@ -81,22 +81,22 @@ class StrukturTest extends TestCase
         $this->get('/')->assertSee('href="'.route('struktur').'"', false);
     }
 
-    public function test_new_staff_section_lists_eight_members_below_the_board(): void
+    public function test_new_member_section_lists_eight_members_below_the_board(): void
     {
         $html = $this->get('/struktur')->assertOk()->getContent();
-        $staff = config('struktur.staff.members');
+        $members = config('struktur.new_members.members');
 
-        $this->assertCount(8, $staff);
-        $this->assertStringContainsString('>Our New Staff</h2>', $html);
+        $this->assertCount(8, $members);
+        $this->assertStringContainsString('>Our New Member</h2>', $html);
 
-        // Bagian staff berada setelah daftar pengurus.
-        $section = substr($html, strpos($html, 'aria-labelledby="staff-judul"'));
-        $this->assertGreaterThan(strpos($html, 'aria-labelledby="pengurus-judul"'), strpos($html, 'aria-labelledby="staff-judul"'));
+        // Bagian member baru berada setelah daftar pengurus.
+        $section = substr($html, strpos($html, 'aria-labelledby="member-judul"'));
+        $this->assertGreaterThan(strpos($html, 'aria-labelledby="pengurus-judul"'), strpos($html, 'aria-labelledby="member-judul"'));
 
-        foreach ($staff as $person) {
-            $this->assertStringContainsString('aria-label="Staff: '.e($person['name']).'"', $section);
+        foreach ($members as $person) {
+            $this->assertStringContainsString('aria-label="Member: '.e($person['name']).'"', $section);
             $this->assertStringContainsString(asset($person['photo']), $section);
         }
-        $this->assertSame(8, substr_count($section, 'tabindex="0"'), 'Setiap kartu staff bisa difokus (pop-up juga saat fokus keyboard)');
+        $this->assertSame(8, substr_count($section, 'tabindex="0"'), 'Setiap kartu member bisa difokus (pop-up juga saat fokus keyboard)');
     }
 }

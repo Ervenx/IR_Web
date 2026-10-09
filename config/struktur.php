@@ -50,19 +50,19 @@ return [
         ['position' => 'Inventaris', 'name' => 'Zahra Windi Aulia', 'tagline' => 'Inventory', 'photo' => 'images/struktur/zahra-windi-aulia.webp'],
     ],
 
-    // Staff baru di bawah pengurus (Figma: grup ALE, JEPE, JENNY 1, THALA, KAMEL, AZKA, AISYAH, DAVID
+    // Member baru di bawah pengurus (Figma: grup ALE, JEPE, JENNY 1, THALA, KAMEL, AZKA, AISYAH, DAVID
     // di bawah frame Struktur). Urutan per baris sesuai desain.
-    'staff' => [
-        'title' => 'Our New Staff',
+    'new_members' => [
+        'title' => 'Our New Member',
         'members' => [
-            ['position' => 'Staff', 'name' => 'Alesandra Firstya Putri', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/alesandra-firstya-putri.webp'],
-            ['position' => 'Staff', 'name' => 'Naufal Rizky Jaya Putra', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/naufal-rizky-jaya-putra.webp'],
-            ['position' => 'Staff', 'name' => 'Jenny Agustina Rahman', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/jenny-agustina-rahman.webp'],
-            ['position' => 'Staff', 'name' => 'Shifa Athallah Muzakki', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/shifa-athallah-muzakki.webp'],
-            ['position' => 'Staff', 'name' => 'Kamalia Kurniasari', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/kamalia-kurniasari.webp'],
-            ['position' => 'Staff', 'name' => 'Azka Nazalla', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/azka-nazalla.webp'],
-            ['position' => 'Staff', 'name' => 'Aisyah Nur Kusuma Wardani', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/aisyah-nur-kusuma-wardani.webp'],
-            ['position' => 'Staff', 'name' => 'David Lie Agatha', 'tagline' => 'Staff', 'tagline_large' => true, 'photo' => 'images/struktur/david-lie-agatha.webp'],
+            ['position' => 'Member', 'name' => 'Alesandra Firstya Putri', 'tagline' => 'Member', 'photo' => 'images/struktur/alesandra-firstya-putri.webp'],
+            ['position' => 'Member', 'name' => 'Naufal Rizky Jaya Putra', 'tagline' => 'Member', 'photo' => 'images/struktur/naufal-rizky-jaya-putra.webp'],
+            ['position' => 'Member', 'name' => 'Jenny Agustina Rahman', 'tagline' => 'Member', 'photo' => 'images/struktur/jenny-agustina-rahman.webp'],
+            ['position' => 'Member', 'name' => 'Shifa Athallah Muzakki', 'tagline' => 'Member', 'photo' => 'images/struktur/shifa-athallah-muzakki.webp'],
+            ['position' => 'Member', 'name' => 'Kamalia Kurniasari', 'tagline' => 'Member', 'photo' => 'images/struktur/kamalia-kurniasari.webp'],
+            ['position' => 'Member', 'name' => 'Azka Nazalla', 'tagline' => 'Member', 'photo' => 'images/struktur/azka-nazalla.webp'],
+            ['position' => 'Member', 'name' => 'Aisyah Nur Kusuma Wardani', 'tagline' => 'Member', 'photo' => 'images/struktur/aisyah-nur-kusuma-wardani.webp'],
+            ['position' => 'Member', 'name' => 'David Lie Agatha', 'tagline' => 'Member', 'photo' => 'images/struktur/david-lie-agatha.webp'],
         ],
     ],
 

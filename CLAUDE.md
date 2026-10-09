@@ -24,7 +24,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Konten di `config/struktur.php` (header, `periode` label kartu, panel `tim`, `kepala`, 9 `pengurus` urut baris desain). View `pages/struktur.blade.php`, kartu `x-struktur.card` (variant `kepala`/`pengurus`).
 - Kartu memakai container query: posisi dalam % kartu, teks dalam `cqw`, jadi proporsi desain terjaga di semua lebar. Hover/fokus (kartu `tabindex=0`): bingkai foto naik keluar dari map. Jangan beri `overflow-hidden` pada kartu (memotong pop-up dan membuat Chromium mengabaikan clip-path pada backdrop blur). Foto di `public/images/struktur/<slug-nama>.webp` = sosok orang di kanvas persegi transparan seukuran bingkai; latar bingkai `bingkai-bg.webp`, garis panel `panel-tab.svg`.
 - Grid pengurus 1 kolom < 640px, 2 kolom sm, 3 kolom lg.
-- `staff` (judul "Our New Staff" + 8 `members`, kartu yang sama dengan pengurus, `position`/`tagline` "Staff") tampil di bawah pengurus: flex-wrap rata tengah, 1/2/3/4 kolom (sm/lg/xl). Foto dari grup ALE…DAVID di bawah frame Struktur, disusun dengan skrip yang sama seperti foto pengurus.
+- `new_members` (judul "Our New Member" + 8 `members`, kartu yang sama dengan pengurus, `position`/`tagline` "Member"; dulu "Staff", diganti atas revisi dosen) tampil di bawah pengurus: flex-wrap rata tengah, 1/2/3/4 kolom (sm/lg/xl). Foto dari grup ALE…DAVID di bawah frame Struktur, disusun dengan skrip yang sama seperti foto pengurus.
 - Teks label jabatan putih di atas `accent-normal` sesuai Figma atas permintaan user (pengecualian AA, kontras 2,3:1).
 
 ## Halaman Belajar (tahap 8 selesai)
@@ -35,6 +35,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Video: `mp4` (path di `public/`) → `<video>`; `youtube` (ID) → iframe youtube-nocookie dimuat setelah klik; keduanya null → placeholder "Video segera hadir". Komponen `x-belajar.video`, ikon tab `x-belajar.topic-icon`.
 - Alpine `belajarPage` (`resources/js/belajar/page.js`): tab sinkron dengan hash (`replaceState`, panah/Home/End), quiz per topik, editor = `textarea` transparan di atas `pre` hasil `highlight.js` (kelas `.tok-*` di `app.css`). Tab di editor menyisipkan 4 spasi; Esc lalu Tab untuk keluar.
 - Runner: `python-runner.js` (satu module worker bersama, batas 10 detik sejak event `started`; lewat batas → worker diganti + warmup) dan `python.worker.js` (Pyodide 314.0.7 dari jsDelivr + beautifulsoup4, `globals` baru tiap Run). Worker diimpor via `?worker&url` (`worker.format: 'es'` di `vite.config.js`); kalau URL worker beda origin (server Vite saat dev, CDN) dibungkus blob `import`, karena `new Worker` lintas origin ditolak browser.
+- Per topik juga ada `quiz_intro` (ringkasan materi quiz, di bawah judul Latihan Singkat) dan `code.tagline` + `code.intro` (badge "Coba Langsung", judul, dan petunjuk di atas editor), atas revisi dosen.
 - Kode contoh tidak boleh mengakses internet (tes melarang `requests`, `urllib`, `pyfetch`, `http.client`, `socket`); data ditulis sebagai string di kode.
 
 ## Halaman Pencapaian
