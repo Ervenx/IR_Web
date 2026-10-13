@@ -10,9 +10,9 @@ Centang (`[x]`) setiap butir yang sudah beres.
 
 | | Butir | Lokasi | Status sekarang |
 | --- | --- | --- | --- |
-| [ ] | Video Web Scraping | `topics.web-scraping.video.mp4` atau `.youtube` | `null` → tampil "Video segera hadir" di atas thumbnail dari Figma |
-| [ ] | Video Web Crawling | `topics.web-crawling.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
-| [ ] | Video API | `topics.api.video.mp4` / `.youtube` | `null`, tanpa thumbnail (latar gradasi) |
+| [x] | Video Web Scraping | `topics.web-scraping.video.mp4` | `public/videos/web-scraping.mp4` (dengan voice over, 2 menit 7 detik, 6,8 MB) |
+| [x] | Video Web Crawling | `topics.web-crawling.video.mp4` | `public/videos/web-crawling.mp4` (dengan voice over, 2 menit 7 detik, 8,9 MB) |
+| [x] | Video API | `topics.api.video.mp4` | `public/videos/api.mp4` (dengan voice over, 2 menit 9 detik, 7,6 MB) |
 | [x] | Thumbnail keempat topik | `topics.*.video.thumbnail` | Dari Figma (711-337/338/344/350), `public/images/belajar/thumbnail-*.webp` |
 | [x] | Video Data Ingestion | `topics.data-ingestion.video.mp4` | `public/videos/data-ingestion.mp4` (H.264 1080p, 33 detik, 29 MB, faststart) |
 | [ ] | Judul & deskripsi video Data Ingestion | `topics.data-ingestion.video.title/description` | **DRAFT** |
