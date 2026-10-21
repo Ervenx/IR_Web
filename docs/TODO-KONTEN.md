@@ -14,7 +14,7 @@ Centang (`[x]`) setiap butir yang sudah beres.
 | [x] | Video Web Crawling | `topics.web-crawling.video.mp4` | `public/videos/web-crawling.mp4` (dengan voice over, 2 menit 7 detik, 8,9 MB) |
 | [x] | Video API | `topics.api.video.mp4` | `public/videos/api.mp4` (dengan voice over, 2 menit 9 detik, 7,6 MB) |
 | [x] | Thumbnail keempat topik | `topics.*.video.thumbnail` | Dari Figma (711-337/338/344/350), `public/images/belajar/thumbnail-*.webp` |
-| [x] | Video Data Ingestion | `topics.data-ingestion.video.mp4` | `public/videos/data-ingestion.mp4` (H.264 1080p, 33 detik, 29 MB, faststart) |
+| [x] | Video Data Ingestion | `topics.data-ingestion.video.mp4` | `public/videos/data-ingestion.mp4` (H.264 720p, 33 detik, 2,9 MB, faststart; dikompres dari 28 MB supaya muat batas 10 MB InfinityFree) |
 | [ ] | Judul & deskripsi video Data Ingestion | `topics.data-ingestion.video.title/description` | **DRAFT** |
 | [ ] | Penjelasan dashboard Sebaran Analisis | `dashboard.description` | **DRAFT**, ditulis dari angka di gambar dashboard (Figma 712-357) |
 | [ ] | Judul & deskripsi video Web Crawling | `topics.web-crawling.video.title/description` | **DRAFT** (tidak ada di desain) |
@@ -46,7 +46,7 @@ internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berja
 | | Butir | Lokasi | Status sekarang |
 | --- | --- | --- | --- |
 | [x] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | `labsimpel@itpln.ac.id` (juga default di `config/lab.php`) |
-| [ ] | Akun SMTP pengirim email | `.env` `MAIL_*` | Host sudah disiapkan: Microsoft 365 (`smtp.office365.com:587`, lihat `.env.production.example`). Masih perlu **email + password akun pengirim** yang SMTP AUTH-nya diaktifkan admin IT kampus. Uji dengan `php artisan lab:test-mail` |
+| [ ] | **PR pengurus berikutnya:** akun pengirim email form Contact Us | `.env` `MAIL_*` | Sampai diisi, pesan dari form hanya tersimpan di log server (`storage/logs`), tidak terkirim. Paling mudah: Gmail + App Password (lihat README bagian Email); Microsoft 365 kampus butuh tim IT. |
 | [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | Masih `https://example.com/login`; perlu URL dari teman |
 | [x] | Instagram, LinkedIn | `config/lab.php` `social.*` | Sudah diisi akun resmi |
 | [ ] | YouTube | `config/lab.php` `social` + `components/footer.blade.php` | Dihapus dari footer sampai akunnya ada |
