@@ -9,7 +9,7 @@ Landing page Laboratorium Information Retrieval (Lab IR) ITPLN. Isinya:
 - **Pencapaian**: daftar Work (karya) dan Creator, dengan halaman detail tiap Work.
 - **Dashboard admin** di `/admin` untuk mengelola Creator dan Work.
 
-Dibangun dengan Laravel 12 (Blade), Tailwind CSS 4, dan Alpine.js. Spesifikasi lengkap ada di
+Dibangun dengan Laravel 12 (Blade), Tailwind CSS 4, dan Alpine.js. Panduan hosting gratis ada di [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md). Spesifikasi lengkap ada di
 [docs/PRD.md](docs/PRD.md), dan konten yang belum final dicatat di [docs/TODO-KONTEN.md](docs/TODO-KONTEN.md).
 
 ## Kebutuhan
