@@ -32,7 +32,7 @@
         </div>
     @endif
 
-    <main id="konten" tabindex="-1" class="outline-none min-h-[calc(100vh-72px)] bg-lab-grid pt-10 pb-16 xl:min-h-[calc(100vh-100px)] xl:pt-20 xl:pb-20">
+    <main id="konten" tabindex="-1" class="outline-none min-h-[calc(100vh-72px)] bg-lab-grid pt-10 pb-16 xl:min-h-[calc(125vh-100px)] xl:pt-20 xl:pb-20">
         @yield('content')
     </main>
 </body>

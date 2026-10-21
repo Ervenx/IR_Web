@@ -104,6 +104,17 @@
     }
 
     /*
+     * Desktop (>= xl, 1280px): seluruh halaman diperkecil 80% (seperti zoom browser 80%), atas permintaan user,
+     * karena ukuran 1:1 dari frame Figma 1440px terasa terlalu besar di layar laptop. Mobile/tablet tidak diubah.
+     * Catatan: di dalam zoom, 100vh hanya mengisi 80% tinggi layar; pakai 125vh untuk tinggi penuh.
+     */
+    @media (min-width: 80rem) {
+        html {
+            zoom: 0.8;
+        }
+    }
+
+    /*
      * Cincin fokus keyboard default untuk semua elemen interaktif (utility focus-visible:* tetap menimpa).
      * Di area berlatar gelap (class .focus-on-dark) warnanya tersier supaya tetap terlihat.
      */
