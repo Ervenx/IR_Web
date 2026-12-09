@@ -136,7 +136,7 @@ Kalau keduanya `null`, halaman menampilkan "Video segera hadir".
 
 ## Email (form Contact Us)
 
-Pesan dari form Contact Us dikirim ke `CONTACT_MAIL_TO` (`labsimpel@itpln.ac.id`), dengan Reply-To berisi
+Pesan dari form Contact Us dikirim ke `CONTACT_MAIL_TO` (`labir@itpln.ac.id`), dengan Reply-To berisi
 alamat pengunjung. Secara lokal `MAIL_MAILER=log`, jadi pesan hanya ditulis ke `storage/logs/laravel.log`.
 
 Email itpln.ac.id memakai Microsoft 365, jadi SMTP produksi diisi seperti ini:
@@ -151,7 +151,7 @@ MAIL_PASSWORD=password-atau-app-password
 MAIL_FROM_ADDRESS="akun-pengirim@itpln.ac.id"
 ```
 
-- Akun pengirim boleh `labsimpel@itpln.ac.id` sendiri atau akun khusus (mis. `noreply-lab-ir@...`).
+- Akun pengirim boleh `labir@itpln.ac.id` sendiri atau akun khusus (mis. `noreply-lab-ir@...`).
 - Admin IT kampus harus mengaktifkan **Authenticated SMTP** untuk akun itu (di Microsoft 365 sering nonaktif
   secara default). Kalau akunnya memakai MFA, buat **app password**.
 - `MAIL_FROM_ADDRESS` harus sama dengan `MAIL_USERNAME`, kecuali akun punya izin "Send As".

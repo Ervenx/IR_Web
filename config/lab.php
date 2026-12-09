@@ -14,10 +14,10 @@ return [
 
     'contact' => [
         // Alamat tujuan pesan form Contact Us.
-        'mail_to' => env('CONTACT_MAIL_TO', 'labsimpel@itpln.ac.id'),
+        'mail_to' => env('CONTACT_MAIL_TO', 'labir@itpln.ac.id'),
 
         // Email yang ditampilkan di footer.
-        'email' => 'labsimpel@itpln.ac.id',
+        'email' => 'labir@itpln.ac.id',
 
         'address' => [
             'Institut Teknologi PLN, Duri Kosambi,',

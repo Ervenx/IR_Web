@@ -52,6 +52,6 @@ class PublicLayoutTest extends TestCase
 
     public function test_contact_messages_go_to_lab_email_by_default(): void
     {
-        $this->assertSame('labsimpel@itpln.ac.id', config('lab.contact.mail_to'));
+        $this->assertSame('labir@itpln.ac.id', config('lab.contact.mail_to'));
     }
 }

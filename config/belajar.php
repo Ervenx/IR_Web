@@ -154,7 +154,7 @@ situs = {
     "/praktikum": '<a href="/praktikum/modul-1">Modul 1</a> <a href="/">Beranda</a>',
     "/praktikum/modul-1": '<a href="/praktikum">Kembali</a> <a href="/unduhan">Unduhan</a>',
     "/tentang": '<a href="/">Beranda</a> <a href="/kontak">Kontak</a>',
-    "/kontak": "<p>labsimpel@itpln.ac.id</p>",
+    "/kontak": "<p>labir@itpln.ac.id</p>",
 }
 
 

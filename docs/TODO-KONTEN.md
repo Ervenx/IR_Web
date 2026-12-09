@@ -45,7 +45,7 @@ internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berja
 
 | | Butir | Lokasi | Status sekarang |
 | --- | --- | --- | --- |
-| [x] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | `labsimpel@itpln.ac.id` (juga default di `config/lab.php`) |
+| [x] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | `labir@itpln.ac.id` (juga default di `config/lab.php`) |
 | [ ] | **PR pengurus berikutnya:** akun pengirim email form Contact Us | `.env` `MAIL_*` | Sampai diisi, pesan dari form hanya tersimpan di log server (`storage/logs`), tidak terkirim. Paling mudah: Gmail + App Password (lihat README bagian Email); Microsoft 365 kampus butuh tim IT. |
 | [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | Masih `https://example.com/login`; perlu URL dari teman |
 | [x] | Instagram, LinkedIn | `config/lab.php` `social.*` | Sudah diisi akun resmi |

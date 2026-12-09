@@ -74,7 +74,7 @@ Empat halaman publik memakai navbar, section Lokasi & Contact Us, dan footer yan
 
 - Navbar: logo Lab IR dengan teks "Information Retrieval / Laboratory · Institut Teknologi PLN", menu Home, Belajar, Struktur, Pencapaian, dan tombol Login bergaris (outline) di kanan. Menu aktif ditandai blok berwarna primary setinggi navbar. Tombol Login membuka URL project teman. Di mobile, menu dilipat jadi hamburger.
 - Lokasi & Contact Us (badge "Kontak Kami"): subjudul ajakan, peta dengan kartu alamat "Laboratorium Information Retrieval, Institut Teknologi PLN, Duri Kosambi, Cengkareng, Jakarta Barat", dan form Nama Lengkap, Email, Pesan, tombol Kirim Pesan. Form divalidasi di server, dikirim sebagai email ke alamat lab, lalu menampilkan pesan sukses. Diberi batas kirim (rate limit) untuk mencegah spam.
-- Footer (latar gradasi primary): logo dan nama lab; kolom Navigasi (Visi & Misi, Our Program, Mata Kuliah, Software & Tools, Struktur Kepengurusan); kolom Belajar (Web Scraping, Web Crawling, Integrasi API); kolom Kontak (labsimpel@itpln.ac.id); kolom Social Media (Instagram, LinkedIn, Youtube); baris hak cipta "© 2026 Laboratorium Information Retrieval — Institut Teknologi PLN". Tautan Navigasi mengarah ke anchor di Home, tautan Belajar membuka tab yang sesuai di `/belajar`.
+- Footer (latar gradasi primary): logo dan nama lab; kolom Navigasi (Visi & Misi, Our Program, Mata Kuliah, Software & Tools, Struktur Kepengurusan); kolom Belajar (Web Scraping, Web Crawling, Integrasi API); kolom Kontak (labir@itpln.ac.id); kolom Social Media (Instagram, LinkedIn, Youtube); baris hak cipta "© 2026 Laboratorium Information Retrieval — Institut Teknologi PLN". Tautan Navigasi mengarah ke anchor di Home, tautan Belajar membuka tab yang sesuai di `/belajar`.
 
 **Home (`/`)**
 
@@ -354,7 +354,7 @@ Urutan kerja mendahulukan fondasi dan data, supaya halaman Pencapaian sudah puny
 - Deskripsi Work: form hanya punya "Deskripsi Singkat", tetapi halaman detail menampilkan paragraf panjang. Cukup satu field, atau dipisah jadi ringkasan dan deskripsi lengkap?
 - Kartu Creator di halaman Pencapaian: apa yang terjadi saat diklik (misalnya menampilkan daftar work milik creator itu), atau kartu tidak bisa diklik?
 - URL project teman untuk tombol Login.
-- Email tujuan form Contact Us (footer menulis labsimpel@itpln.ac.id) dan akun SMTP untuk mengirimnya.
+- Email tujuan form Contact Us (footer menulis labir@itpln.ac.id) dan akun SMTP untuk mengirimnya.
 - Konten yang belum ada di desain: foto program 02 sampai 05, soal quiz dan contoh kode untuk tab Web Crawling dan API, tautan media sosial, dan foto pengurus.
 - Desain mobile: semua frame High-Fi berukuran desktop 1440 px; apakah tampilan mobile boleh disesuaikan sendiri?
 - Tempat hosting (shared hosting, VPS, atau server kampus).

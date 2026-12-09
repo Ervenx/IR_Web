@@ -165,7 +165,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 
 ## Variabel .env khusus
 
-`EXTERNAL_LOGIN_URL` (masih placeholder, menunggu URL dari teman), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CONTACT_MAIL_TO` (= `labsimpel@itpln.ac.id`). SMTP produksi: Microsoft 365 `smtp.office365.com:587`, kredensial akun pengirim belum ada; uji dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
+`EXTERNAL_LOGIN_URL` (masih placeholder, menunggu URL dari teman), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CONTACT_MAIL_TO` (= `labir@itpln.ac.id`). SMTP produksi: Microsoft 365 `smtp.office365.com:587`, kredensial akun pengirim belum ada; uji dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
 
 ## Menjalankan project
 
