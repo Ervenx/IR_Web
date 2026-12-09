@@ -11,6 +11,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
 - Tahap 5 (Pencapaian) selesai: `/pencapaian` (sort work/creator, filter `?creator={slug}`), detail `/pencapaian/{slug}`.
 - Tahap 9 (Perapian) selesai: SEO/OG, favicon, robots/sitemap, halaman error, header keamanan, kontras AA, keyboard, upload WebP, README, `docs/TODO-KONTEN.md`. Semua tahap PRD selesai.
+- Deploy (Desember 2026): server lab bersama project teman (tombol Login), subdomain sendiri, PHP 8.3+, **MySQL**. Data SQLite lokal dipindah dengan `php artisan lab:import-sqlite <file.sqlite>` (`app/Console/Commands/ImportSqlite.php`: salin creators, works, creator_work dengan ID sama; users tidak ikut; tanpa `--force` menolak tujuan yang sudah berisi). Admin produksi `admin_labir@itpln.ac.id`. Paket InfinityFree (`docs/DEPLOY-INFINITYFREE.md`) tidak jadi dipakai.
 
 ## Halaman Home (tahap 6 selesai)
 
@@ -29,7 +30,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 ## Halaman Belajar (tahap 8 selesai)
 
-- Konten di `config/belajar.php`: header + `topics` (`web-scraping`, `web-crawling`, `api`, `data-ingestion`), masing-masing `label`, `icon`, `video` (`title`, `description`, `thumbnail`, `mp4`, `youtube`), `quiz` (tepat 3 soal × 3 pilihan, `answer` indeks, `explanation`), `code` (`filename`, `source`). `quiz`/`code` boleh `null` (Data Ingestion = video saja; video di tengah, tanpa Latihan Singkat & editor). Konten Web Crawling, API, Data Ingestion masih draf (`// DRAFT`).
+- Konten di `config/belajar.php`: header + `topics` (`web-scraping`, `web-crawling`, `api`, `data-ingestion`), masing-masing `label`, `icon`, `video` (`title`, `description`, `thumbnail`, `mp4`, `youtube`), `quiz` (tepat 3 soal × 3 pilihan, `answer` indeks, `explanation`), `code` (`filename`, `source`). `quiz`/`code` boleh `null` (Data Ingestion = video saja; video di tengah, tanpa Latihan Singkat & editor). Konten Web Crawling, API, Data Ingestion sudah disetujui user (Desember 2026).
 - Video MP4 di `public/videos/` (`web-scraping`, `web-crawling`, `api` dengan voice over; `data-ingestion`). Ganti video cukup menimpa file dengan nama yang sama. Harus H.264 + AAC dan faststart (`moov` sebelum `mdat`; ada tesnya). `php artisan serve` tidak melayani Range, jadi seek video tidak jalan di lokal (normal di Apache/Nginx).
 - `dashboard` (gambar "Sebaran Analisis Metode Pengolahan Data Sistem Energi (2020–2026)", Figma 712-357, + paragraf penjelasan) ditampilkan komponen `x-belajar.dashboard` di bawah editor (atau video) di setiap topik. Thumbnail topik dari Figma 711-337/338/344/350.
 - Video: `mp4` (path di `public/`) → `<video>`; `youtube` (ID) → iframe youtube-nocookie dimuat setelah klik; keduanya null → placeholder "Video segera hadir". Komponen `x-belajar.video`, ikon tab `x-belajar.topic-icon`.
@@ -165,7 +166,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 
 ## Variabel .env khusus
 
-`EXTERNAL_LOGIN_URL` (masih placeholder, menunggu URL dari teman), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CONTACT_MAIL_TO` (= `labir@itpln.ac.id`). SMTP produksi: Microsoft 365 `smtp.office365.com:587`, kredensial akun pengirim belum ada; uji dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
+`EXTERNAL_LOGIN_URL` (masih placeholder, diisi setelah project teman online), `ADMIN_EMAIL` (= `admin_labir@itpln.ac.id`), `ADMIN_PASSWORD` (jangan disimpan di repo/folder; user menyerahkan langsung ke admin), `CONTACT_MAIL_TO` (= `labir@itpln.ac.id`). Email form Contact Us sengaja dibiarkan `MAIL_MAILER=log` (PR pengurus berikutnya); uji SMTP nanti dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
 
 ## Menjalankan project
 

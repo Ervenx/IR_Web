@@ -72,7 +72,7 @@ Admin tidak bisa mendaftar sendiri dan halaman login tidak ditautkan dari mana p
 `AdminSeeder` dari `.env`:
 
 ```dotenv
-ADMIN_EMAIL=admin@lab-ir.example
+ADMIN_EMAIL=admin_labir@itpln.ac.id
 ADMIN_PASSWORD=password-yang-kuat
 ```
 
@@ -187,6 +187,33 @@ Setiap kali memperbarui kode di server: `git pull`, `composer install --no-dev -
 (menjalankan ulang config/route/view cache sekaligus).
 
 Folder `storage/` dan `bootstrap/cache/` harus bisa ditulis oleh web server.
+
+Pasang website di **subdomain atau virtual host sendiri** yang document root-nya folder `public/`. Jangan di
+sub-folder (mis. `server/ir_web/`): hasil build Vite memakai path `/build/...`, sehingga gambar latar di CSS dan
+worker Python di halaman Belajar tidak termuat. Kalau satu server dipakai beberapa project Laravel, beri tiap
+project `SESSION_COOKIE` sendiri (contoh `.env` memakai `labir_session`).
+
+### Pindah data dari SQLite ke MySQL
+
+Data Creator dan Work yang sudah diisi di laptop (SQLite) bisa dibawa ke MySQL di server tanpa mengetik ulang.
+ID tetap sama, jadi URL detail Work dan foto tetap cocok. Akun admin tidak ikut disalin; buat dengan
+`AdminSeeder` seperti di atas.
+
+1. Salin file dari laptop ke server:
+   - `database/database.sqlite` → mis. `storage/import/database.sqlite` di server
+   - isi `storage/app/public/` (folder `creators/` dan `works/`) → `storage/app/public/` di server
+2. Pastikan `.env` server sudah memakai MySQL, lalu jalankan:
+
+```bash
+php artisan migrate --force
+php artisan db:seed --class=AdminSeeder --force
+php artisan lab:import-sqlite storage/import/database.sqlite
+php artisan storage:link
+```
+
+Perintah impor menampilkan jumlah baris yang disalin dan memperingatkan kalau ada foto yang belum disalin. Kalau
+database tujuan sudah berisi Creator/Work, perintahnya berhenti; tambahkan `--force` untuk mengganti isinya.
+Setelah berhasil, hapus `storage/import/database.sqlite` dari server.
 
 ### Catatan shared hosting (cPanel dan sejenisnya)
 

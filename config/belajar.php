@@ -46,7 +46,6 @@ return [
                     'answer' => 1,
                     'explanation' => 'BeautifulSoup mengubah HTML menjadi pohon objek yang mudah ditelusuri. Requests hanya mengambil halaman, sedangkan NumPy dipakai untuk komputasi numerik.',
                 ],
-                // DRAFT: perlu dicek (soal 2 dan 3 belum ada di desain)
                 [
                     'question' => 'Method BeautifulSoup mana yang mengambil satu elemen pertama yang cocok dengan selector CSS?',
                     'options' => ['select()', 'select_one()', 'find_all()'],
@@ -99,14 +98,12 @@ PY,
             'label' => 'Web Crawling',
             'icon' => 'desktop-code',
             'video' => [
-                // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
                 'title' => 'Dasar-Dasar Web Crawling dengan Python',
                 'description' => 'Memahami cara crawler menjelajahi halaman lewat link, menyusun antrean URL, dan menghindari kunjungan ganda.',
                 'thumbnail' => 'images/belajar/thumbnail-web-crawling.webp',
                 'mp4' => 'videos/web-crawling.mp4',
                 'youtube' => null,
             ],
-            // DRAFT: perlu dicek (soal belum ada di desain)
             // Ringkasan materi yang diujikan, tampil di bawah judul "Latihan Singkat".
             'quiz_intro' => 'Tiga soal tentang dasar Web Crawling: bedanya dengan web scraping, antrean URL pada crawler BFS, dan alasan crawler mencatat halaman yang sudah dikunjungi.',
             'quiz' => [
@@ -142,7 +139,6 @@ PY,
                 // Judul & petunjuk di atas editor (apa yang harus dilakukan pengunjung).
                 'tagline' => 'Praktik: Menjelajah Situs dengan Crawler BFS',
                 'intro' => 'Crawler ini mengunjungi halaman mulai dari "/", mengikuti setiap link, dan melewati halaman yang sudah pernah dibuka. Tekan Run, lalu coba tambahkan halaman baru ke dictionary situs dan lihat apakah crawler menemukannya.',
-                // DRAFT: perlu dicek (kode belum ada di desain)
                 'source' => <<<'PY'
 # Contoh crawler BFS sederhana tanpa internet:
 # "situs" latihan disimpan sebagai dictionary {alamat: isi HTML}.
@@ -194,14 +190,12 @@ PY,
             'label' => 'API',
             'icon' => 'braces',
             'video' => [
-                // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
                 'title' => 'Mengambil Data dari API dengan Python',
                 'description' => 'Mengenal alur request–response, status code, format JSON, dan pagination saat mengambil data dari API.',
                 'thumbnail' => 'images/belajar/thumbnail-api.webp',
                 'mp4' => 'videos/api.mp4',
                 'youtube' => null,
             ],
-            // DRAFT: perlu dicek (soal belum ada di desain)
             // Ringkasan materi yang diujikan, tampil di bawah judul "Latihan Singkat".
             'quiz_intro' => 'Tiga soal tentang dasar API: format data JSON, arti status code HTTP, dan cara mengubah JSON menjadi dictionary di Python.',
             'quiz' => [
@@ -229,7 +223,6 @@ PY,
                 // Judul & petunjuk di atas editor (apa yang harus dilakukan pengunjung).
                 'tagline' => 'Praktik: Mengolah Respons JSON dari API',
                 'intro' => 'Kode ini membaca respons API berformat JSON, mengecek status code, lalu menampilkan data mahasiswa beserta rata-rata nilainya. Tekan Run, lalu coba ubah "status" menjadi 404 atau tambahkan data mahasiswa baru.',
-                // DRAFT: perlu dicek (kode belum ada di desain)
                 'source' => <<<'PY'
 # Contoh mengolah respons API tanpa internet:
 # respons disimpan sebagai teks JSON, seolah-olah dikirim oleh server.
@@ -275,7 +268,6 @@ PY,
             'label' => 'Data Ingestion',
             'icon' => 'database-import',
             'video' => [
-                // DRAFT: perlu dicek (judul & deskripsi video belum ada di desain)
                 'title' => 'Dasar-Dasar Data Ingestion',
                 'description' => 'Mengenal proses memindahkan data dari berbagai sumber (API, file, sensor IoT, dan basis data) ke penyimpanan terpusat, baik secara batch maupun streaming.',
                 'thumbnail' => 'images/belajar/thumbnail-data-ingestion.webp',
@@ -295,7 +287,6 @@ PY,
         'width' => 1307,
         'height' => 722,
         'alt' => 'Dashboard analisis metode pengolahan data sistem energi 2020–2026: grafik total publikasi per kategori pengumpulan data, per jenis energi, dan per tahun, serta tabel daftar paper.',
-        // DRAFT: perlu dicek (penjelasan ditulis dari isi dashboard)
         'description' => [
             'Dashboard ini merangkum 330 publikasi ilmiah periode 2020–2026 tentang cara data sistem energi dikumpulkan dan diolah. Sebagian besar berasal dari ScienceDirect (190 paper), disusul IEEE Xplore (74) dan IEEE Access (65).',
             'Data Ingestion menjadi kategori pengumpulan data yang paling banyak dipakai (38 publikasi), disusul Sensor IoT Acquisition (29) dan Web Scraping (26); API dan Web Crawling juga muncul di banyak penelitian. Grafik per tahun menunjukkan jumlah publikasi memuncak pada 2024–2025, dengan Energi Listrik dan Energi Surya sebagai jenis energi yang paling sering diteliti.',
