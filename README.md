@@ -250,3 +250,12 @@ Jangan pernah membuat root project bisa diakses dari web: file `.env` berisi pas
   `Permissions-Policy`, CSP minimal, dan HSTS (hanya lewat HTTPS). CSP sengaja tidak membatasi sumber script,
   karena Pyodide (jsDelivr + WebAssembly), Google Maps, YouTube, dan Google Fonts perlu dimuat dari luar.
 - `robots.txt` melarang `/admin`, dan semua halaman admin memakai `noindex`.
+
+## Kredit
+
+Website ini dikembangkan oleh **Muh Bintang Putra Erfin**, Software 2 Laboratorium Information Retrieval,
+Institut Teknologi PLN, periode 2025/2026.
+
+- NIM: 202331125
+- Email: [mhmmadbintang26@gmail.com](mailto:mhmmadbintang26@gmail.com)
+- GitHub: [@Ervenx](https://github.com/Ervenx)
