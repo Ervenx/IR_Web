@@ -57,4 +57,4 @@ internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berja
 | | Butir | Status sekarang |
 | --- | --- | --- |
 | [x] | Data Creator dan Work di database | Sudah sesuai (dikonfirmasi Desember 2026); dipindahkan ke server dengan `php artisan lab:import-sqlite` |
-| [x] | Akun admin produksi | `admin_labir@itpln.ac.id` (`ADMIN_EMAIL`); password diserahkan langsung ke admin, tidak disimpan di repo |
+| [x] | Akun admin produksi | Sudah ditentukan; email dan password diserahkan langsung ke admin, tidak disimpan di repo |

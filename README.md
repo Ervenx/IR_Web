@@ -69,10 +69,11 @@ php artisan test
 ## Akun admin
 
 Admin tidak bisa mendaftar sendiri dan halaman login tidak ditautkan dari mana pun. Akun dibuat oleh
-`AdminSeeder` dari `.env`:
+`AdminSeeder` dari `.env`. Email dan password akun admin produksi diserahkan langsung oleh pengelola
+lab dan tidak ditulis di repo.
 
 ```dotenv
-ADMIN_EMAIL=admin_labir@itpln.ac.id
+ADMIN_EMAIL=email-admin
 ADMIN_PASSWORD=password-yang-kuat
 ```
 
