@@ -11,7 +11,10 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Tahap 4 (Admin) selesai: login, dashboard Creator & Work (CRUD, upload foto, template).
 - Tahap 5 (Pencapaian) selesai: `/pencapaian` (sort work/creator, filter `?creator={slug}`), detail `/pencapaian/{slug}`.
 - Tahap 9 (Perapian) selesai: SEO/OG, favicon, robots/sitemap, halaman error, header keamanan, kontras AA, keyboard, upload WebP, README, `docs/TODO-KONTEN.md`. Semua tahap PRD selesai.
-- Deploy (Desember 2026): server lab bersama project teman (tombol Login), subdomain sendiri, PHP 8.3+, **MySQL**. Data SQLite lokal dipindah dengan `php artisan lab:import-sqlite <file.sqlite>` (`app/Console/Commands/ImportSqlite.php`: salin creators, works, creator_work dengan ID sama; users tidak ikut; tanpa `--force` menolak tujuan yang sudah berisi). Akun admin produksi (email + password) diserahkan langsung ke admin, tidak ditulis di repo. Diuji di MariaDB 11.4 (Desember 2026): 7 migration, AdminSeeder, `lab:import-sqlite` (data identik dengan SQLite), seluruh tes, dan website + login admin dengan sesi di MySQL. Menjalankan tes di MySQL: set env `DB_CONNECTION=mysql` (+ host/port/database/user/password) sebelum `php artisan test`; `<env>` di phpunit.xml tidak menimpa variabel yang sudah ada. Paket InfinityFree (`docs/DEPLOY-INFINITYFREE.md`) tidak jadi dipakai.
+- Upgrade (Desember 2026): versi disamakan dengan portal Lab IR (github.com/RamaDinantiar/Information-Retrieval) supaya container di server lab seragam: PHP 8.4, Laravel 13.46 (Symfony 8.2, PHPUnit 12.5, Tinker 3), Node 22, Vite 8.3.8, laravel-vite-plugin 3.2.0, Tailwind 4.3.3. Config bawaan, `phpunit.xml`, `User`, migration cache/jobs, `.gitignore`, `.editorconfig`, `public/.htaccess` mengikuti skeleton Laravel 13; `axios`/`bootstrap.js` dihapus. Jangan pakai pin `config.platform.php` di composer.json (Symfony 8 butuh PHP >= 8.4.1).
+- Docker: `Dockerfile` + `docker/` (nginx, php.ini, php-fpm, supervisord: php-fpm + nginx saja, `entrypoint.sh`), `.dockerignore`. Stage `base` sama persis dengan portal (`php:8.4-fpm-bookworm`, ekstensi `pdo_mysql redis gd zip intl bcmath pcntl opcache exif`). Coolify: Build Pack Dockerfile, port 80, volume `/var/www/html/storage/app`, health `/up`, env dari `.env.production.example` (`LOG_CHANNEL=stderr`, `TRUSTED_PROXIES`, `RUN_MIGRATIONS`). `public/storage` = link relatif dibuat di image. Docker tidak tersedia di laptop user, jadi image belum pernah di-build lokal.
+- Proxy: `App\Support\TrustedProxies` (dipanggil di `AppServiceProvider`, config `app.trusted_proxies` / env `TRUSTED_PROXIES`, sama dengan portal). Tes `TrustedProxiesTest`.
+- Deploy (Desember 2026): server lab bersama project teman (tombol Login), subdomain sendiri, PHP 8.4, **MySQL 8**. Data SQLite lokal dipindah dengan `php artisan lab:import-sqlite <file.sqlite>` (`app/Console/Commands/ImportSqlite.php`: salin creators, works, creator_work dengan ID sama; users tidak ikut; tanpa `--force` menolak tujuan yang sudah berisi). Akun admin produksi (email + password) diserahkan langsung ke admin, tidak ditulis di repo. Diuji di MariaDB 11.4 (Desember 2026): 7 migration, AdminSeeder, `lab:import-sqlite` (data identik dengan SQLite), seluruh tes, dan website + login admin dengan sesi di MySQL. Menjalankan tes di MySQL: set env `DB_CONNECTION=mysql` (+ host/port/database/user/password) sebelum `php artisan test`; `<env>` di phpunit.xml tidak menimpa variabel yang sudah ada. Paket InfinityFree (`docs/DEPLOY-INFINITYFREE.md`) tidak jadi dipakai.
 
 ## Halaman Home (tahap 6 selesai)
 
@@ -67,7 +70,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - `Work`: slug otomatis dari title saat create/ubah judul (unik, akhiran -2, -3), `getRouteKeyName()` = `slug` (rute admin yang butuh id pakai `{work:id}`), `year_lines` (['20','26']), scope `newestFirst()` (year desc, created_at desc, id desc).
 - Upload: path disimpan relatif di disk `public` (`creators/...`, `works/...`). `APP_URL` harus sama dengan alamat server (lokal `http://127.0.0.1:8000`) supaya URL foto benar.
 - Seeder: `AdminSeeder` (updateOrCreate dari `config('lab.admin.*')`, gagal jelas kalau kosong) → `DemoSeeder` (5 creator, 4 work, idempoten; foto disalin dari `database/seeders/images/{creators,works}/<slug>.webp`). Mengganti foto contoh cukup menimpa file dengan nama yang sama.
-- Tes memakai SQLite `:memory:` (`phpunit.xml`), jadi `database.sqlite` dev tidak terhapus. Factory: `Creator::factory()->active()/inactive()`, `Work::factory()->withCreators(n)`.
+- Tes memakai SQLite `:memory:` (`phpunit.xml`), jadi `database.sqlite` dev tidak terhapus. Sesi `serialization => json` (Laravel 13): jangan panggil `assertSessionHasErrors` lalu request lagi di tes yang sama (error bag hilang di request berikutnya, hanya terjadi di tes); periksa pesan di halaman. Factory: `Creator::factory()->active()/inactive()`, `Work::factory()->withCreators(n)`.
 
 ## Layout publik
 
@@ -76,7 +79,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 - Komponen: `navbar` (menu aktif via `request()->routeIs()`, hamburger < `xl`), `section-badge`, `contact-section`, `footer`.
 - Breakpoint desktop penuh = `xl` (1280). Di bawahnya layout mobile/tablet. Container: `mx-auto w-full max-w-[1200px] px-4 sm:px-6 xl:px-0`.
 - Spacing antar section di desktop: 160px (contoh: `main` pb 80 + contact pt 80).
-- Gambar statis di `resources/images`, dipanggil `Vite::asset('resources/images/...')` (sudah di-glob di `app.js`).
+- Gambar statis di `resources/images`, dipanggil `Vite::asset('resources/images/...')` (di-glob di `app.js` dengan `eager: true, query: '?url'`: di Vite 8 glob biasa dibuang sehingga gambar tidak masuk manifest; `ViteManifestTest` memeriksa ini setelah `npm run build`).
 - Warna error form: `red-700`/`red-50` bawaan Tailwind (design system belum punya warna error).
 - Gradasi footer: Figma `#3E94AF → #1D5069`, awalnya digelapkan ke `primary-normal-hover` supaya teks putih lolos AA.
 - `<head>` bersama: `partials/head-common` (meta dasar, favicon, font). Layout publik juga menulis canonical + Open Graph; section opsional `canonical`, `og_image`, `og_type`, `robots` (kalau `robots` diisi, canonical tidak ditulis).
@@ -93,7 +96,7 @@ Acuan utama: [docs/PRD.md](docs/PRD.md). Baca bagian yang relevan sebelum menger
 
 ## Stack
 
-- Laravel 12 (PHP 8.4 via Laravel Herd), monolit, Blade + Blade components, tanpa frontend framework.
+- Laravel 13 (PHP 8.4 via Laravel Herd; versi sama dengan portal Lab IR), Vite 8 (Rolldown), Node 22, monolit, Blade + Blade components, tanpa frontend framework.
 - Tailwind CSS 4 via `@tailwindcss/vite` (tanpa `tailwind.config.js`; token ada di blok `@theme` di `resources/css/app.css`).
 - Alpine.js (di-start di `resources/js/app.js`). Gunakan `x-cloak` untuk elemen yang disembunyikan sebelum Alpine siap.
 - Database: SQLite lokal (`database/database.sqlite`), MySQL di produksi.
@@ -166,7 +169,7 @@ Semua `/admin/*` selain login dilindungi middleware `auth`, redirect ke `/admin/
 
 ## Variabel .env khusus
 
-`EXTERNAL_LOGIN_URL` (masih placeholder, diisi setelah project teman online), `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (akun admin produksi; keduanya jangan ditulis di repo/folder, user menyerahkan langsung ke admin), `CONTACT_MAIL_TO` (= `labir@itpln.ac.id`). Email form Contact Us sengaja dibiarkan `MAIL_MAILER=log` (PR pengurus berikutnya); uji SMTP nanti dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
+`EXTERNAL_LOGIN_URL` (lokal placeholder; produksi `https://portal.informationretrieval-itpln.site/login`, dari `.env.production.example` portal), `ADMIN_EMAIL` dan `ADMIN_PASSWORD` (akun admin produksi; keduanya jangan ditulis di repo/folder, user menyerahkan langsung ke admin), `CONTACT_MAIL_TO` (= `labir@itpln.ac.id`). Email form Contact Us sengaja dibiarkan `MAIL_MAILER=log` (PR pengurus berikutnya); uji SMTP nanti dengan `php artisan lab:test-mail`. Baca lewat `config()` (daftarkan di `config/lab.php`), jangan `env()` langsung di kode/Blade.
 
 ## Menjalankan project
 

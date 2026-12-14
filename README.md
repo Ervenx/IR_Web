@@ -3,23 +3,29 @@
 Landing page Laboratorium Information Retrieval (Lab IR) ITPLN. Isinya:
 
 - **Home**: visi misi, program, mata kuliah, dan tools praktikum.
-- **Belajar**: modul Web Scraping, Web Crawling, dan API berisi video, quiz 3 soal, serta editor Python yang
-  berjalan di browser (Pyodide).
+- **Belajar**: modul Web Scraping, Web Crawling, API, dan Data Ingestion berisi video, quiz 3 soal, serta editor
+  Python yang berjalan di browser (Pyodide).
 - **Struktur**: kepengurusan lab.
 - **Pencapaian**: daftar Work (karya) dan Creator, dengan halaman detail tiap Work.
 - **Dashboard admin** di `/admin` untuk mengelola Creator dan Work.
 
-Dibangun dengan Laravel 12 (Blade), Tailwind CSS 4, dan Alpine.js. Panduan hosting gratis ada di [docs/DEPLOY-INFINITYFREE.md](docs/DEPLOY-INFINITYFREE.md). Spesifikasi lengkap ada di
-[docs/PRD.md](docs/PRD.md), dan konten yang belum final dicatat di [docs/TODO-KONTEN.md](docs/TODO-KONTEN.md).
+Dibangun dengan Laravel 13 (Blade), Tailwind CSS 4, Alpine.js, dan Vite 8, di-deploy sebagai container Docker
+di server lab bersama [portal Lab IR](https://github.com/RamaDinantiar/Information-Retrieval). Spesifikasi lengkap
+ada di [docs/PRD.md](docs/PRD.md), dan konten yang belum final dicatat di [docs/TODO-KONTEN.md](docs/TODO-KONTEN.md).
 
 ## Kebutuhan
 
+Versi disamakan dengan portal Lab IR, supaya kedua container di server lab memakai PHP, ekstensi, dan alat build
+yang sama.
+
 | Perangkat | Versi |
 | --- | --- |
-| PHP | 8.2 atau lebih baru (dikembangkan dengan 8.4), ekstensi `gd` (dengan WebP), `fileinfo`, `pdo_sqlite` / `pdo_mysql`, `mbstring`, `openssl` |
+| PHP | 8.4 (image Docker `php:8.4-fpm-bookworm`), ekstensi `gd` (dengan WebP), `exif`, `fileinfo`, `pdo_sqlite` / `pdo_mysql`, `mbstring`, `openssl` |
+| Laravel | 13.x (Symfony 8, PHPUnit 12) |
 | Composer | 2.x |
-| Node.js | 20 atau lebih baru (hanya untuk build aset; server produksi tidak butuh Node kalau `public/build` diunggah) |
-| Database | SQLite untuk lokal, MySQL 8 / MariaDB 10.6+ untuk produksi |
+| Node.js | 22 (minimal 20.19 / 22.12, syarat Vite 8); hanya untuk build aset |
+| Vite / Tailwind CSS | Vite 8.3, laravel-vite-plugin 3.2, Tailwind CSS 4.3 |
+| Database | SQLite untuk lokal, MySQL 8 untuk produksi (juga diuji di MariaDB 11.4) |
 
 ## Instalasi lokal (Windows)
 
@@ -164,7 +170,59 @@ php artisan lab:test-mail                    # kirim ke CONTACT_MAIL_TO
 php artisan lab:test-mail alamat@contoh.id   # atau ke alamat lain
 ```
 
-## Build & deploy produksi
+## Deploy dengan Docker (Coolify)
+
+Server lab (Ubuntu, Docker, Coolify, Traefik, Cloudflare Tunnel) menjalankan website ini sebagai satu container,
+dengan pola yang sama seperti portal Lab IR. Image dibuat dari [Dockerfile](Dockerfile) (konfigurasi di
+[docker/](docker/)) dan berisi Nginx + PHP-FPM. Website ini tidak butuh queue worker atau scheduler, karena email
+dikirim langsung dan tidak ada tugas terjadwal. Stage `base` di Dockerfile sama persis dengan milik portal
+(`php:8.4-fpm-bookworm` + ekstensi yang sama, Composer 2, Node 22), jadi layer base dipakai bersama di server.
+Kalau base di portal berubah, samakan juga di sini.
+
+Yang disiapkan di Coolify:
+
+- **MySQL 8**: database dan user khusus website ini (mis. `labir`), terpisah dari database portal. Catat nama host
+  internalnya untuk `DB_HOST`.
+- **Aplikasi** dari repo GitHub ini: Build Pack **Dockerfile**, port **80**, domain website ini.
+- **Environment Variables**: isi dari [.env.production.example](.env.production.example). `APP_KEY` dibuat
+  dengan `php artisan key:generate --show`; jangan pakai ulang key lokal.
+- **Persistent Storage** (wajib, tanpa ini foto upload hilang tiap deploy): volume ke `/var/www/html/storage/app`.
+- **Health check**: path `/up`, port 80 (image juga punya `HEALTHCHECK` sendiri).
+- **Jangan** aktifkan redirect HTTPS di container: HTTPS diurus Cloudflare, dan redirect akan membuat loop.
+- `TRUSTED_PROXIES` wajib diisi (sudah ada di contoh). Tanpa itu semua pengunjung terbaca satu IP, sehingga
+  batas form kontak dan login admin berlaku untuk semua orang sekaligus.
+
+Deploy pertama (database kosong):
+
+1. Deploy dengan `RUN_MIGRATIONS=false`.
+2. Terminal Coolify pada container: `php artisan migrate --force`, lalu isi sementara `ADMIN_EMAIL` dan
+   `ADMIN_PASSWORD` dan jalankan `php artisan db:seed --class=AdminSeeder --force`. Setelah itu hapus
+   `ADMIN_PASSWORD` dari Environment Variables.
+3. Pindahkan data Creator/Work dari laptop (lihat di bawah).
+4. Deploy berikutnya boleh memakai `RUN_MIGRATIONS=true` supaya migrasi berjalan otomatis tiap container start.
+
+Setiap container start, `config:cache`, `route:cache`, `view:cache`, dan `event:cache` dijalankan otomatis
+([docker/entrypoint.sh](docker/entrypoint.sh)). Untuk memperbarui website cukup push ke GitHub lalu Redeploy di
+Coolify. Log aplikasi tampil di tab Logs (`LOG_CHANNEL=stderr`).
+
+Pindah data dari SQLite laptop ke container: salin dulu `database/database.sqlite` dan isi
+`storage/app/public/` dari laptop ke server (mis. dengan `scp`, sebagai `database.sqlite` dan folder
+`public-storage/`), lalu dari shell server (ganti `<container>` dengan nama container aplikasi, lihat `docker ps`):
+
+```bash
+docker cp database.sqlite <container>:/tmp/labir.sqlite
+docker cp public-storage/. <container>:/var/www/html/storage/app/public/   # isi storage/app/public laptop
+docker exec <container> chown -R www-data:www-data /var/www/html/storage/app/public
+docker exec -u www-data <container> php artisan lab:import-sqlite /tmp/labir.sqlite
+docker exec <container> rm /tmp/labir.sqlite
+```
+
+Penjelasan perintah impor ada di bagian [Pindah data dari SQLite ke MySQL](#pindah-data-dari-sqlite-ke-mysql).
+
+Kalau ingin sesi dan cache di Redis yang sama dengan portal, pakai prefix dan nomor database yang berbeda dari
+portal (portal memakai `irlab-`, database 0 dan 1); contohnya ada di `.env.production.example`.
+
+## Deploy tanpa Docker (server biasa)
 
 1. Siapkan `.env` di server dari [.env.production.example](.env.production.example): `APP_ENV=production`,
    `APP_DEBUG=false`, `APP_URL` sesuai domain, database MySQL, SMTP, dan `SESSION_SECURE_COOKIE=true`
@@ -245,7 +303,9 @@ Jangan pernah membuat root project bisa diakses dari web: file `.env` berisi pas
 ## Keamanan
 
 - Semua form memakai CSRF dan validasi server; upload hanya jpg/png/webp maks. 2 MB.
-- Login admin dibatasi 5 percobaan per menit, form kontak 3 kiriman per menit per IP.
+- Login admin dibatasi 5 percobaan per menit, form kontak 3 kiriman per menit per IP. Di belakang proxy, IP
+  pengunjung hanya terbaca benar kalau `TRUSTED_PROXIES` diisi (`App\Support\TrustedProxies`).
+- Sesi disimpan sebagai JSON (bawaan Laravel 13), bukan `serialize()` PHP.
 - Middleware `SecurityHeaders` mengirim `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`,
   `Permissions-Policy`, CSP minimal, dan HSTS (hanya lewat HTTPS). CSP sengaja tidak membatasi sumber script,
   karena Pyodide (jsDelivr + WebAssembly), Google Maps, YouTube, dan Google Fonts perlu dimuat dari luar.

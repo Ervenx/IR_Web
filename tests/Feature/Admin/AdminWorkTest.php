@@ -141,10 +141,12 @@ class AdminWorkTest extends TestCase
     {
         [$a, $b] = Creator::factory()->count(2)->create();
 
+        // Tanpa assertSessionHasErrors di sini: dengan sesi JSON (Laravel 13), assertion itu mengubah error bag
+        // di memori sehingga request berikutnya dalam tes yang sama kehilangan pesan error. Pesan error
+        // diperiksa langsung di halaman yang dirender ulang.
         $this->from(route('admin.works.create'))
             ->post(route('admin.works.store'), $this->payload(['title' => '', 'creators' => [$a->id, '', $b->id], 'multiple' => '1']))
-            ->assertRedirect(route('admin.works.create'))
-            ->assertSessionHasErrors('title');
+            ->assertRedirect(route('admin.works.create'));
 
         // Form yang dirender ulang mengisi creatorPicker dengan pilihan sebelumnya (dropdown kosong dibuang).
         $this->get(route('admin.works.create'))

@@ -1,5 +1,9 @@
 # Deploy ke InfinityFree (hosting gratis)
 
+> **Tidak berlaku lagi (Desember 2026).** Website ini sudah naik ke Laravel 13 dan butuh PHP 8.4, sedangkan
+> InfinityFree menyediakan PHP 8.3. Deploy yang dipakai adalah Docker di server lab, lihat README bagian
+> "Deploy dengan Docker (Coolify)". Panduan di bawah hanya disimpan sebagai arsip.
+
 Panduan memasang website Lab IR di [InfinityFree](https://www.infinityfree.com): gratis, PHP 8.3, tanpa SSH.
 Karena tidak ada SSH, semua langkah `composer` dan `npm` dikerjakan di komputer sendiri, lalu hasilnya
 diunggah lewat FTP.

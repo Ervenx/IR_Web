@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\TrustedProxies;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,8 +24,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Di hosting yang menerima HTTPS lewat proxy (mis. InfinityFree), Laravel bisa mengira koneksinya HTTP
-        // dan membuat URL aset http:// yang diblokir browser (mixed content). Ikuti skema APP_URL di produksi.
+        TrustedProxies::configure(config('app.trusted_proxies'));
+
+        // HTTPS diurus proxy (Cloudflare), container hanya menerima HTTP. Kalau proxy belum dipercaya, Laravel
+        // mengira koneksinya HTTP dan membuat URL aset http:// yang diblokir browser (mixed content).
+        // Ikuti skema APP_URL di produksi.
         if ($this->app->isProduction() && str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }

@@ -47,7 +47,7 @@ internet (`requests`, `urllib`, dan sejenisnya ditolak tes), karena Python berja
 | --- | --- | --- | --- |
 | [x] | Email tujuan form Contact Us | `.env` `CONTACT_MAIL_TO` | `labir@itpln.ac.id` (juga default di `config/lab.php`) |
 | [ ] | **PR pengurus berikutnya (sengaja dibiarkan):** akun pengirim email form Contact Us | `.env` `MAIL_*` | `MAIL_MAILER=log`: pesan dari form hanya tersimpan di log server (`storage/logs/laravel.log`), tidak terkirim. Paling mudah: Gmail + App Password (lihat README bagian Email); Microsoft 365 kampus butuh tim IT. |
-| [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | Masih `https://example.com/login`; diisi setelah project teman ter-deploy di server lab |
+| [ ] | URL tombol Login navbar (project teman) | `.env` `EXTERNAL_LOGIN_URL` | `.env.production.example` sudah berisi `https://portal.informationretrieval-itpln.site/login` (dari `.env.production.example` portal); pastikan alamat itu benar setelah portal online |
 | [x] | Instagram, LinkedIn | `config/lab.php` `social.*` | Sudah diisi akun resmi |
 | [ ] | YouTube | `config/lab.php` `social` + `components/footer.blade.php` | Dihapus dari footer sampai akunnya ada |
 | [ ] | Titik peta Google Maps | `config/lab.php` `contact.maps_embed_url` | Pencarian teks "Institut Teknologi PLN, Duri Kosambi…"; ganti dengan URL embed resmi kalau titiknya kurang tepat |
